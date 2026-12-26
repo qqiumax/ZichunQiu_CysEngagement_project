@@ -1,0 +1,7 @@
+{
+  "model": "sensitivity only: unweighted binomial GLM with C+G plus eligible token indicators, protein-cluster robust covariance, BH across estimable classes",
+  "n_estimable": 49,
+  "fdr_significant_q005": 0,
+  "nominal_p005": 4,
+  "min_q": 0.18829224786180387
+}

@@ -1,0 +1,36 @@
+{
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "levels": {
+    "L0": {
+      "shape": [
+        2048,
+        128
+      ],
+      "norms_min": 40.24928283691406,
+      "norms_median": 41.60854721069336,
+      "norms_max": 48.69218063354492,
+      "exact_zero_rows": 0
+    },
+    "L1": {
+      "shape": [
+        128,
+        128
+      ],
+      "norms_min": 0.37233230471611023,
+      "norms_median": 2.0122218132019043,
+      "norms_max": 2.3676977157592773,
+      "exact_zero_rows": 0
+    },
+    "L2": {
+      "shape": [
+        128,
+        128
+      ],
+      "norms_min": 0.05024780333042145,
+      "norms_median": 1.4462149143218994,
+      "norms_max": 2.1109700202941895,
+      "exact_zero_rows": 0
+    }
+  },
+  "interpretation": "Latent codebook centroids. Euclidean or cosine similarity is a tokenizer-space diagnostic, not a validated chemical distance."
+}

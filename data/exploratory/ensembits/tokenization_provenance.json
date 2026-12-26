@@ -1,0 +1,14 @@
+{
+  "code_commit": "138702d66f3791a62c848a0955d82704459e639b",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "checkpoint_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+  "config_sha256": "5590bdc2dd4b57c321c003530ef1bb697edb007c12b244c5d31fcc1724fdd4e0",
+  "n_models": 1092,
+  "n_token_rows": 20176,
+  "n_failed": 0,
+  "failures": [],
+  "elapsed_seconds": 1031.12,
+  "interpretation": "single static AlphaFold frame P=1; not a conformational ensemble"
+}

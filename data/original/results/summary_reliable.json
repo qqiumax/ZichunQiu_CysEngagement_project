@@ -1,0 +1,20 @@
+{
+ "filter": {
+  "cv_max": 50.0,
+  "min_rep": 2.0,
+  "spec_min": 2.0
+ },
+ "n_cells": 818,
+ "n_proteins": 296,
+ "n_rows": 2426,
+ "top1_G": 0.3839,
+ "top1_GR": 0.3667,
+ "chance": 0.3866,
+ "delta_top1_pp": -1.71,
+ "delta_top1_ci95_pp": [
+  -5.09,
+  1.66
+ ],
+ "delta_ndcg": -0.0068,
+ "seed": 20261121
+}

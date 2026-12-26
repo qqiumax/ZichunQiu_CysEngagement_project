@@ -1,0 +1,63 @@
+{
+  "status": "post hoc exploratory static-token pilot; P=1 single AlphaFold frame, not an ensemble",
+  "n_rows": 127241,
+  "n_engaged": 8165,
+  "n_proteins": 1076,
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "token_level": "L0 primary code",
+  "n_unique_tokens_all_sites": 1504,
+  "topk": 32,
+  "topk_site_coverage": 0.2651665344964314,
+  "models": {
+    "C": {
+      "auc": 0.6372404450377316,
+      "auprc": 0.11032224515899988,
+      "within_protein_auc": 0.5544798980266176
+    },
+    "C+G": {
+      "auc": 0.6376961739914591,
+      "auprc": 0.1101143219544204
+    },
+    "C+T": {
+      "auc": 0.6263383374498437,
+      "auprc": 0.10191740175484458,
+      "within_protein_auc": 0.541050501382813
+    },
+    "C+G+T": {
+      "auc": 0.6259201022397877,
+      "auprc": 0.10220289970787869
+    }
+  },
+  "delta_auc": {
+    "T_minus_C": {
+      "point_pp": -1.09,
+      "ci95_pp": [
+        -1.927,
+        -0.305
+      ]
+    },
+    "G_minus_C": {
+      "point_pp": 0.046,
+      "ci95_pp": [
+        -0.44,
+        0.516
+      ]
+    },
+    "GplusT_minus_G": {
+      "point_pp": -1.178,
+      "ci95_pp": [
+        -1.876,
+        -0.513
+      ]
+    }
+  },
+  "within_protein_T_minus_C": {
+    "point_pp": -1.343,
+    "ci95_pp": [
+      -2.262,
+      -0.442
+    ]
+  },
+  "bootstrap_replicates": 1000,
+  "seed": 20261121
+}

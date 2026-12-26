@@ -1,0 +1,73 @@
+{
+ "n_cells": 34969,
+ "n_proteins": 1868,
+ "n_eligible": 1575,
+ "global_between_class_ss": 4.3946,
+ "global_null_mean": 4.3682,
+ "global_null_p95": 4.4942,
+ "global_perm_p": 0.393,
+ "n_significant_q05": 0,
+ "n_expected_by_chance": 78,
+ "top10": [
+  {
+   "gene": "UBA6",
+   "preferred_class": "unresolved",
+   "max_z": 2.286,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "PDLIM1",
+   "preferred_class": "none",
+   "max_z": 0.047,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "ACIN1",
+   "preferred_class": "epoxide_like",
+   "max_z": 0.078,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "TSC2",
+   "preferred_class": "nitroaromatic",
+   "max_z": 0.073,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "PC",
+   "preferred_class": "none",
+   "max_z": 0.044,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "KIF11",
+   "preferred_class": "nitrosourea",
+   "max_z": 2.635,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "YARS1",
+   "preferred_class": "unresolved",
+   "max_z": 0.099,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "ABCE1",
+   "preferred_class": "aldehyde",
+   "max_z": 2.437,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "SCAF1",
+   "preferred_class": "nitrosourea",
+   "max_z": 2.225,
+   "q_BH": 1.0
+  },
+  {
+   "gene": "MPP2",
+   "preferred_class": "nitroaromatic",
+   "max_z": 0.511,
+   "q_BH": 1.0
+  }
+ ]
+}

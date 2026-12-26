@@ -1,0 +1,462 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Backus et~al.(2016)Backus, Correia, Lum, Forli, Horning,
+  González-Páez, Chatterjee, Lanning, Teijaro, Olson, Wolan, and
+  Cravatt]{Backus_2016}
+Keriann~M. Backus, Bruno~E. Correia, Kenneth~M. Lum, Stefano Forli, Benjamin~D.
+  Horning, Gonzalo~E. González-Páez, Sandip Chatterjee, Bryan~R. Lanning,
+  John~R. Teijaro, Arthur~J. Olson, Dennis~W. Wolan, and Benjamin~F. Cravatt.
+\newblock Proteome-wide covalent ligand discovery in native biological systems.
+\newblock \emph{Nature}, 534\penalty0 (7608):\penalty0 570–574, 2016.
+\newblock ISSN 1476-4687.
+\newblock \doi{10.1038/nature18002}.
+\newblock URL \url{http://dx.doi.org/10.1038/nature18002}.
+
+\bibitem[Boatner et~al.(2023)Boatner, Palafox, Schweppe, and
+  Backus]{Boatner_2023}
+Lisa~M. Boatner, Maria~F. Palafox, Devin~K. Schweppe, and Keriann~M. Backus.
+\newblock Cysdb: a human cysteine database based on experimental quantitative
+  chemoproteomics.
+\newblock \emph{Cell Chemical Biology}, 30\penalty0 (6):\penalty0 683–698.e3,
+  2023.
+\newblock ISSN 2451-9456.
+\newblock \doi{10.1016/j.chembiol.2023.04.004}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.chembiol.2023.04.004}.
+
+\bibitem[Boatner et~al.(2025)Boatner, Eberhardt, Shikwana, Holcomb, Lee, Houk,
+  Forli, and Backus]{Boatner_2025}
+Lisa~M. Boatner, Jerome Eberhardt, Flowreen Shikwana, Matthew Holcomb, Peiyuan
+  Lee, Kendall~N. Houk, Stefano Forli, and Keriann~M. Backus.
+\newblock Ciaa: Integrated proteomics and structural modeling for understanding
+  cysteine reactivity with iodoacetamide alkyne.
+\newblock \emph{ACS Chemical Biology}, 20\penalty0 (7):\penalty0 1669–1682,
+  2025.
+\newblock ISSN 1554-8937.
+\newblock \doi{10.1021/acschembio.5c00225}.
+\newblock URL \url{http://dx.doi.org/10.1021/acschembio.5c00225}.
+
+\bibitem[Boike et~al.(2022)Boike, Henning, and Nomura]{Boike_2022}
+Lydia Boike, Nathaniel~J. Henning, and Daniel~K. Nomura.
+\newblock Advances in covalent drug discovery.
+\newblock \emph{Nature Reviews Drug Discovery}, 21\penalty0 (12):\penalty0
+  881–898, August 2022.
+\newblock ISSN 1474-1784.
+\newblock \doi{10.1038/s41573-022-00542-z}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41573-022-00542-z}.
+
+\bibitem[Bonus et~al.(2025)Bonus, Greb, Majmudar, Boehm, Korczynska, Nazemi,
+  Mathiowetz, and Gohlke]{Bonus_2025}
+Michele Bonus, Julian Greb, Jaimeen~D. Majmudar, Markus Boehm, Magdalena
+  Korczynska, Azadeh Nazemi, Alan~M. Mathiowetz, and Holger Gohlke.
+\newblock Topcysteinedb: A cysteinome-wide database integrating structural and
+  chemoproteomics data for cysteine ligandability prediction.
+\newblock \emph{Journal of Molecular Biology}, 437\penalty0 (15):\penalty0
+  169196, August 2025.
+\newblock ISSN 0022-2836.
+\newblock \doi{10.1016/j.jmb.2025.169196}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.jmb.2025.169196}.
+
+\bibitem[Craven et~al.(2020)Craven, Affron, Kösel, Wong, Jukes, Liu, Morgan,
+  Armstrong, and Mann]{Craven_2020}
+Gregory~B. Craven, Dominic~P. Affron, Teresa Kösel, Tsz Lam~M. Wong, Zoë~H.
+  Jukes, Chun‐Ting Liu, Rhodri M.~L. Morgan, Alan Armstrong, and David~J.
+  Mann.
+\newblock Multiparameter kinetic analysis for covalent fragment optimization by
+  using quantitative irreversible tethering (qit).
+\newblock \emph{ChemBioChem}, 21\penalty0 (23):\penalty0 3417–3422, August
+  2020.
+\newblock ISSN 1439-7633.
+\newblock \doi{10.1002/cbic.202000457}.
+\newblock URL \url{http://dx.doi.org/10.1002/cbic.202000457}.
+
+\bibitem[Dayhoff et~al.(2025)Dayhoff, Kortzak, Shen, Liu, Lin, Zhang, and
+  Shen]{Dayhoff_2025}
+Guy~W. Dayhoff, Daniel Kortzak, Mingzhe Shen, Ruibin Liu, Jianping Lin,
+  Zhong-Yin Zhang, and Jana Shen.
+\newblock Illuminating the ligandable human proteome with ai protein profiling.
+\newblock 2025.
+\newblock \doi{10.1101/2025.09.07.670677}.
+\newblock URL \url{http://dx.doi.org/10.1101/2025.09.07.670677}.
+
+\bibitem[DeLong et~al.(1988)DeLong, DeLong, and Clarke-Pearson]{DeLong_1988}
+Elizabeth~R. DeLong, David~M. DeLong, and Daniel~L. Clarke-Pearson.
+\newblock Comparing the areas under two or more correlated receiver operating
+  characteristic curves: A nonparametric approach.
+\newblock \emph{Biometrics}, 44\penalty0 (3):\penalty0 837, 1988.
+\newblock ISSN 0006-341X.
+\newblock \doi{10.2307/2531595}.
+\newblock URL \url{http://dx.doi.org/10.2307/2531595}.
+
+\bibitem[Feng et~al.(2026)Feng, Qaseem, Pfäffle, Moumbock, Xu, Pan, Schiedel,
+  and Günther]{Feng_2026}
+Yue Feng, Ammar Qaseem, Simon~P Pfäffle, Aurélien F~A Moumbock, Qianqing Xu,
+  Shuling Pan, Matthias Schiedel, and Stefan Günther.
+\newblock Covpdb 2.0: an expanded covalent protein–ligand interactome.
+\newblock \emph{Nucleic Acids Research}, November 2026.
+\newblock ISSN 1362-4962.
+\newblock \doi{10.1093/nar/gkag1218}.
+\newblock URL \url{http://dx.doi.org/10.1093/nar/gkag1218}.
+
+\bibitem[Ferrer-Sueta et~al.(2011)Ferrer-Sueta, Manta, Botti, Radi, Trujillo,
+  and Denicola]{Ferrer_Sueta_2011}
+Gerardo Ferrer-Sueta, Bruno Manta, Horacio Botti, Rafael Radi, Madia Trujillo,
+  and Ana Denicola.
+\newblock Factors affecting protein thiol reactivity and specificity in
+  peroxide reduction.
+\newblock \emph{Chemical Research in Toxicology}, 24\penalty0 (4):\penalty0
+  434–450, March 2011.
+\newblock ISSN 1520-5010.
+\newblock \doi{10.1021/tx100413v}.
+\newblock URL \url{http://dx.doi.org/10.1021/tx100413v}.
+
+\bibitem[Frankovich et~al.(2025)Frankovich, McCann, Hoffman, and
+  Rullo]{Frankovich_2025}
+Tomas~V. Frankovich, Harrison~M. McCann, Kyle~S. Hoffman, and Anthony~F. Rullo.
+\newblock Covalent ligand electrophiles are differentially activated by
+  proximity effects which govern latent protein reactivity.
+\newblock \emph{ACS Central Science}, 11\penalty0 (10):\penalty0 2006–2017,
+  2025.
+\newblock ISSN 2374-7951.
+\newblock \doi{10.1021/acscentsci.5c00699}.
+\newblock URL \url{http://dx.doi.org/10.1021/acscentsci.5c00699}.
+
+\bibitem[Hacker et~al.(2017)Hacker, Backus, Lazear, Forli, Correia, and
+  Cravatt]{Hacker_2017}
+Stephan~M. Hacker, Keriann~M. Backus, Michael~R. Lazear, Stefano Forli,
+  Bruno~E. Correia, and Benjamin~F. Cravatt.
+\newblock Global profiling of lysine reactivity and ligandability in the human
+  proteome.
+\newblock \emph{Nature Chemistry}, 9\penalty0 (12):\penalty0 1181–1190, 2017.
+\newblock ISSN 1755-4349.
+\newblock \doi{10.1038/nchem.2826}.
+\newblock URL \url{http://dx.doi.org/10.1038/nchem.2826}.
+
+\bibitem[Hermann et~al.(2020)Hermann, Pautsch, Grundl, Weber, and
+  Tautermann]{Hermann_2020}
+Markus~R. Hermann, Alexander Pautsch, Marc~A. Grundl, Alexander Weber, and
+  Christofer~S. Tautermann.
+\newblock Covalent inhibitor reactivity prediction by the electrophilicity
+  index—in and out of scope.
+\newblock \emph{Journal of Computer-Aided Molecular Design}, 35\penalty0
+  (4):\penalty0 531–539, October 2020.
+\newblock ISSN 1573-4951.
+\newblock \doi{10.1007/s10822-020-00342-w}.
+\newblock URL \url{http://dx.doi.org/10.1007/s10822-020-00342-w}.
+
+\bibitem[Horning et~al.(2026)Horning, Kingston, Simon, Patricelli, Weinstein,
+  and Cook]{Horning_2026}
+Benjamin~D. Horning, Cian Kingston, Gabriel~M. Simon, Matthew~P. Patricelli,
+  David~S. Weinstein, and Brian~N. Cook.
+\newblock Normalizing covalent potency for electrophilicity with ligand
+  reactivity efficiency.
+\newblock \emph{Journal of Medicinal Chemistry}, 69\penalty0 (6):\penalty0
+  6298–6306, March 2026.
+\newblock ISSN 1520-4804.
+\newblock \doi{10.1021/acs.jmedchem.5c01803}.
+\newblock URL \url{http://dx.doi.org/10.1021/acs.jmedchem.5c01803}.
+
+\bibitem[Ji et~al.(2022)Ji, Kozuch, Mathews, Diercks, Shamsudin, Schulz, and
+  Boxer]{Ji_2022}
+Zhe Ji, Jacek Kozuch, Irimpan~I. Mathews, Christian~S. Diercks, Yasmin
+  Shamsudin, Mirjam~A. Schulz, and Steven~G. Boxer.
+\newblock Protein electric fields enable faster and longer-lasting covalent
+  inhibition of β-lactamases.
+\newblock \emph{Journal of the American Chemical Society}, 144\penalty0
+  (45):\penalty0 20947–20954, November 2022.
+\newblock ISSN 1520-5126.
+\newblock \doi{10.1021/jacs.2c09876}.
+\newblock URL \url{http://dx.doi.org/10.1021/jacs.2c09876}.
+
+\bibitem[Jumper et~al.(2021)Jumper, Evans, Pritzel, Green, Figurnov,
+  Ronneberger, Tunyasuvunakool, Bates, Žídek, Potapenko, Bridgland, Meyer,
+  Kohl, Ballard, Cowie, Romera-Paredes, Nikolov, Jain, Adler, Back, Petersen,
+  Reiman, Clancy, Zielinski, Steinegger, Pacholska, Berghammer, Bodenstein,
+  Silver, Vinyals, Senior, Kavukcuoglu, Kohli, and Hassabis]{Jumper_2021}
+John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov,
+  Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Anna
+  Potapenko, Alex Bridgland, Clemens Meyer, Simon A.~A. Kohl, Andrew~J.
+  Ballard, Andrew Cowie, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub
+  Jain, Jonas Adler, Trevor Back, Stig Petersen, David Reiman, Ellen Clancy,
+  Michal Zielinski, Martin Steinegger, Michalina Pacholska, Tamas Berghammer,
+  Sebastian Bodenstein, David Silver, Oriol Vinyals, Andrew~W. Senior, Koray
+  Kavukcuoglu, Pushmeet Kohli, and Demis Hassabis.
+\newblock Highly accurate protein structure prediction with alphafold.
+\newblock \emph{Nature}, 596\penalty0 (7873):\penalty0 583–589, 2021.
+\newblock ISSN 1476-4687.
+\newblock \doi{10.1038/s41586-021-03819-2}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41586-021-03819-2}.
+
+\bibitem[Kuljanin et~al.(2021)Kuljanin, Mitchell, Schweppe, Gikandi, Nusinow,
+  Bulloch, Vinogradova, Wilson, Kool, Mancias, Cravatt, and
+  Gygi]{Kuljanin_2021}
+Miljan Kuljanin, Dylan~C. Mitchell, Devin~K. Schweppe, Ajami~S. Gikandi,
+  David~P. Nusinow, Nathan~J. Bulloch, Ekaterina~V. Vinogradova, David~L.
+  Wilson, Eric~T. Kool, Joseph~D. Mancias, Benjamin~F. Cravatt, and Steven~P.
+  Gygi.
+\newblock Reimagining high-throughput profiling of reactive cysteines for
+  cell-based screening of large electrophile libraries.
+\newblock \emph{Nature Biotechnology}, 39\penalty0 (5):\penalty0 630–641,
+  January 2021.
+\newblock ISSN 1546-1696.
+\newblock \doi{10.1038/s41587-020-00778-3}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41587-020-00778-3}.
+
+\bibitem[Lin et~al.(2022)Lin, Akin, Rao, Hie, Zhu, Lu, Smetanin, Verkuil,
+  Kabeli, Shmueli, dos Santos~Costa, Fazel-Zarandi, Sercu, Candido, and
+  Rives]{Lin_2022}
+Zeming Lin, Halil Akin, Roshan Rao, Brian Hie, Zhongkai Zhu, Wenting Lu, Nikita
+  Smetanin, Robert Verkuil, Ori Kabeli, Yaniv Shmueli, Allan dos Santos~Costa,
+  Maryam Fazel-Zarandi, Tom Sercu, Salvatore Candido, and Alexander Rives.
+\newblock Evolutionary-scale prediction of atomic level protein structure with
+  a language model.
+\newblock 2022.
+\newblock \doi{10.1101/2022.07.20.500902}.
+\newblock URL \url{http://dx.doi.org/10.1101/2022.07.20.500902}.
+
+\bibitem[Liu et~al.(2019)Liu, Yue, Tsai, and Shen]{Liu_2019}
+Ruibin Liu, Zhi Yue, Cheng-Chieh Tsai, and Jana Shen.
+\newblock Assessing lysine and cysteine reactivities for designing targeted
+  covalent kinase inhibitors.
+\newblock \emph{Journal of the American Chemical Society}, 141\penalty0
+  (16):\penalty0 6553–6560, April 2019.
+\newblock ISSN 1520-5126.
+\newblock \doi{10.1021/jacs.8b13248}.
+\newblock URL \url{http://dx.doi.org/10.1021/jacs.8b13248}.
+
+\bibitem[Liu et~al.(2023)Liu, Vázquez-Montelongo, Ma, and Shen]{Liu_2023}
+Ruibin Liu, Erik~A. Vázquez-Montelongo, Shuhua Ma, and Jana Shen.
+\newblock Quantum descriptors for predicting and understanding the
+  structure–activity relationships of michael acceptor warheads.
+\newblock \emph{Journal of Chemical Information and Modeling}, 63\penalty0
+  (15):\penalty0 4912–4923, 2023.
+\newblock ISSN 1549-960X.
+\newblock \doi{10.1021/acs.jcim.3c00720}.
+\newblock URL \url{http://dx.doi.org/10.1021/acs.jcim.3c00720}.
+
+\bibitem[Liu et~al.(2024)Liu, Clayton, Shen, Bhatnagar, and Shen]{Liu_2024}
+Ruibin Liu, Joseph Clayton, Mingzhe Shen, Shubham Bhatnagar, and Jana Shen.
+\newblock Machine learning models to interrogate proteome-wide covalent
+  ligandabilities directed at cysteines.
+\newblock \emph{JACS Au}, 4\penalty0 (4):\penalty0 1374–1384, April 2024.
+\newblock ISSN 2691-3704.
+\newblock \doi{10.1021/jacsau.3c00749}.
+\newblock URL \url{http://dx.doi.org/10.1021/jacsau.3c00749}.
+
+\bibitem[Lu et~al.(2021)Lu, Kostic, Zhang, Che, Patricelli, Jones, Chouchani,
+  and Gray]{Lu_2021}
+Wenchao Lu, Milka Kostic, Tinghu Zhang, Jianwei Che, Matthew~P. Patricelli,
+  Lyn~H. Jones, Edward~T. Chouchani, and Nathanael~S. Gray.
+\newblock Fragment-based covalent ligand discovery.
+\newblock \emph{RSC Chemical Biology}, 2\penalty0 (2):\penalty0 354–367,
+  2021.
+\newblock ISSN 2633-0679.
+\newblock \doi{10.1039/d0cb00222d}.
+\newblock URL \url{http://dx.doi.org/10.1039/d0cb00222d}.
+
+\bibitem[Mitternacht(2016)]{Mitternacht_2016}
+Simon Mitternacht.
+\newblock Freesasa: An open source c library for solvent accessible surface
+  area calculations.
+\newblock \emph{F1000Research}, 5:\penalty0 189, February 2016.
+\newblock ISSN 2046-1402.
+\newblock \doi{10.12688/f1000research.7931.1}.
+\newblock URL \url{http://dx.doi.org/10.12688/f1000research.7931.1}.
+
+\bibitem[Olsson et~al.(2011)Olsson, Søndergaard, Rostkowski, and
+  Jensen]{Olsson_2011}
+Mats H.~M. Olsson, Chresten~R. Søndergaard, Michal Rostkowski, and Jan~H.
+  Jensen.
+\newblock Propka3: Consistent treatment of internal and surface residues in
+  empirical pka predictions.
+\newblock \emph{Journal of Chemical Theory and Computation}, 7\penalty0
+  (2):\penalty0 525–537, January 2011.
+\newblock ISSN 1549-9626.
+\newblock \doi{10.1021/ct100578z}.
+\newblock URL \url{http://dx.doi.org/10.1021/ct100578z}.
+
+\bibitem[Péczka et~al.(2024)Péczka, Ranđelović, Orgován, Csorba, Egyed,
+  Petri, Ábrányi Balogh, Gadanecz, Perczel, Tóvári, Schlosser, Takács,
+  Mihalovits, Ferenczy, Buday, and Keserű]{Peczka_2024}
+Nikolett Péczka, Ivan Ranđelović, Zoltán Orgován, Noémi Csorba, Attila
+  Egyed, László Petri, Péter Ábrányi Balogh, Márton Gadanecz, András
+  Perczel, József Tóvári, Gitta Schlosser, Tamás Takács, Levente~M.
+  Mihalovits, György~G. Ferenczy, László Buday, and György~M. Keserű.
+\newblock Contribution of noncovalent recognition and reactivity to the
+  optimization of covalent inhibitors: A case study on kras<sup>g12c</sup>.
+\newblock \emph{ACS Chemical Biology}, 19\penalty0 (8):\penalty0 1743–1756,
+  2024.
+\newblock ISSN 1554-8937.
+\newblock \doi{10.1021/acschembio.4c00217}.
+\newblock URL \url{http://dx.doi.org/10.1021/acschembio.4c00217}.
+
+\bibitem[Resnick et~al.(2019)Resnick, Bradley, Gan, Douangamath, Krojer, Sethi,
+  Geurink, Aimon, Amitai, Bellini, Bennett, Fairhead, Fedorov, Gabizon, Gan,
+  Guo, Plotnikov, Reznik, Ruda, Díaz-Sáez, Straub, Szommer, Velupillai,
+  Zaidman, Zhang, Coker, Dowson, Barr, Wang, Huber, Brennan, Ovaa, von Delft,
+  and London]{Resnick_2019}
+Efrat Resnick, Anthony Bradley, Jinrui Gan, Alice Douangamath, Tobias Krojer,
+  Ritika Sethi, Paul~P. Geurink, Anthony Aimon, Gabriel Amitai, Dom Bellini,
+  James Bennett, Michael Fairhead, Oleg Fedorov, Ronen Gabizon, Jin Gan, Jingxu
+  Guo, Alexander Plotnikov, Nava Reznik, Gian~Filippo Ruda, Laura Díaz-Sáez,
+  Verena~M. Straub, Tamas Szommer, Srikannathasan Velupillai, Daniel Zaidman,
+  Yanling Zhang, Alun~R. Coker, Christopher~G. Dowson, Haim~M. Barr, Chu Wang,
+  Kilian~V.M. Huber, Paul~E. Brennan, Huib Ovaa, Frank von Delft, and Nir
+  London.
+\newblock Rapid covalent-probe discovery by electrophile-fragment screening.
+\newblock \emph{Journal of the American Chemical Society}, 141\penalty0
+  (22):\penalty0 8951–8968, May 2019.
+\newblock ISSN 1520-5126.
+\newblock \doi{10.1021/jacs.9b02822}.
+\newblock URL \url{http://dx.doi.org/10.1021/jacs.9b02822}.
+
+\bibitem[Riziotis et~al.(2026)Riziotis, Wilders, Cairoli, Lambert, Dark, Biggs,
+  Cawood, McCarthy, Nightingale, Magarinos, Gavrielides, Ambrose, Strange,
+  Skehel, Boulton, Lumley, House, Rittinger, and Bush]{Riziotis_2026}
+Ioannis~G. Riziotis, Harry Wilders, Andrea Cairoli, Hugues Lambert, Jamie Dark,
+  George Biggs, Emma~E. Cawood, William~J. McCarthy, Luke Nightingale, Paula
+  Magarinos, Mike Gavrielides, Karen Ambrose, Amy Strange, Mark Skehel,
+  Simon~J. Boulton, James Lumley, David House, Katrin Rittinger, and Jacob
+  Bush.
+\newblock Determinants of cysteine coverage by chemoproteomics.
+\newblock October 2026.
+\newblock \doi{10.64898/2026.10.12.758458}.
+\newblock URL \url{http://dx.doi.org/10.64898/2026.10.12.758458}.
+
+\bibitem[Shen et~al.(2025)Shen, Kortzak, Ambrozak, Bhatnagar, Buchanan, Liu,
+  and Shen]{Shen_2025}
+Mingzhe Shen, Daniel Kortzak, Simon Ambrozak, Shubham Bhatnagar, Ian Buchanan,
+  Ruibin Liu, and Jana Shen.
+\newblock Kamls for predicting protein pka values and ionization states: Are
+  trees all you need?
+\newblock \emph{Journal of Chemical Theory and Computation}, 21\penalty0
+  (3):\penalty0 1446–1458, January 2025.
+\newblock ISSN 1549-9626.
+\newblock \doi{10.1021/acs.jctc.4c01602}.
+\newblock URL \url{http://dx.doi.org/10.1021/acs.jctc.4c01602}.
+
+\bibitem[Shi and Oliver(2026)]{ENSEMBITS_2026}
+Kaiwen Shi and Carlos Oliver.
+\newblock {ENSEMBITS}: an alphabet of protein conformational ensembles, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.13789}.
+
+\bibitem[Takahashi et~al.(2024)Takahashi, Chong, Zhang, Yang, Lazarov, Harry,
+  Maynard, Hilbert, White, Murrey, Tsou, Vordermark, Assaad, Gohar, Dürr,
+  Richter, Patel, Kryukov, Brooijmans, Alghali, Rubio, Villanueva, Zhang, Ge,
+  Makram, Griesshaber, Harrison, Koglin, Ojeda, Karakyriakou, Healy, Popoola,
+  Rachmin, Khandelwal, Neil, Tien, Chen, Hosp, van~den Ouweland, Hara, Bussema,
+  Dong, Shi, Rasmussen, Domingues, Lawless, Fang, Yoda, Nguyen, Reeves,
+  Wakefield, Acker, Clark, Dubash, Kastanos, Oh, Fisher, Maheswaran, Haber,
+  Boland, Sade-Feldman, Jenkins, Hata, Bardeesy, Suvà, Martin, Liau, Ott,
+  Rivera, Lawrence, and Bar-Peled]{Takahashi_2024}
+Mariko Takahashi, Harrison~B. Chong, Siwen Zhang, Tzu-Yi Yang, Matthew~J.
+  Lazarov, Stefan Harry, Michelle Maynard, Brendan Hilbert, Ryan~D. White,
+  Heather~E. Murrey, Chih-Chiang Tsou, Kira Vordermark, Jonathan Assaad, Magdy
+  Gohar, Benedikt~R. Dürr, Marianne Richter, Himani Patel, Gregory Kryukov,
+  Natasja Brooijmans, Aliyu Sidi~Omar Alghali, Karla Rubio, Antonio Villanueva,
+  Junbing Zhang, Maolin Ge, Farah Makram, Hanna Griesshaber, Drew Harrison,
+  Ann-Sophie Koglin, Samuel Ojeda, Barbara Karakyriakou, Alexander Healy,
+  George Popoola, Inbal Rachmin, Neha Khandelwal, Jason~R. Neil, Pei-Chieh
+  Tien, Nicholas Chen, Tobias Hosp, Sanne van~den Ouweland, Toshiro Hara,
+  Lillian Bussema, Rui Dong, Lei Shi, Martin~Q. Rasmussen, Ana~Carolina
+  Domingues, Aleigha Lawless, Jacy Fang, Satoshi Yoda, Linh~Phuong Nguyen,
+  Sarah~Marie Reeves, Farrah~Nicole Wakefield, Adam Acker, Sarah~Elizabeth
+  Clark, Taronish Dubash, John Kastanos, Eugene Oh, David~E. Fisher, Shyamala
+  Maheswaran, Daniel~A. Haber, Genevieve~M. Boland, Moshe Sade-Feldman,
+  Russell~W. Jenkins, Aaron~N. Hata, Nabeel~M. Bardeesy, Mario~L. Suvà,
+  Brent~R. Martin, Brian~B. Liau, Christopher~J. Ott, Miguel~N. Rivera,
+  Michael~S. Lawrence, and Liron Bar-Peled.
+\newblock Drugmap: A quantitative pan-cancer analysis of cysteine
+  ligandability.
+\newblock \emph{Cell}, 187\penalty0 (10):\penalty0 2536–2556.e30, May 2024.
+\newblock ISSN 0092-8674.
+\newblock \doi{10.1016/j.cell.2024.03.027}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.cell.2024.03.027}.
+
+\bibitem[Tian et~al.(2025)Tian, Sun, Liu, Fu, Zhang, Chen, He, and
+  Yang]{Tian_2025}
+Caiping Tian, Lu~Sun, Keke Liu, Ling Fu, Yi~Zhang, Wendong Chen, Fuchu He, and
+  Jing Yang.
+\newblock Proteome-wide ligandability maps of drugs with diverse
+  cysteine-reactive chemotypes.
+\newblock \emph{Nature Communications}, 16\penalty0 (1), May 2025.
+\newblock ISSN 2041-1723.
+\newblock \doi{10.1038/s41467-025-60068-x}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41467-025-60068-x}.
+
+\bibitem[Weerapana et~al.(2010)Weerapana, Wang, Simon, Richter, Khare, Dillon,
+  Bachovchin, Mowen, Baker, and Cravatt]{Weerapana_2010}
+Eranthie Weerapana, Chu Wang, Gabriel~M. Simon, Florian Richter, Sagar Khare,
+  Myles B.~D. Dillon, Daniel~A. Bachovchin, Kerri Mowen, David Baker, and
+  Benjamin~F. Cravatt.
+\newblock Quantitative reactivity profiling predicts functional cysteines in
+  proteomes.
+\newblock \emph{Nature}, 468\penalty0 (7325):\penalty0 790–795, November
+  2010.
+\newblock ISSN 1476-4687.
+\newblock \doi{10.1038/nature09472}.
+\newblock URL \url{http://dx.doi.org/10.1038/nature09472}.
+
+\bibitem[White et~al.(2023)White, Gil, and Tate]{White_2023}
+Matthew~E.H. White, Jesús Gil, and Edward~W. Tate.
+\newblock Proteome-wide structural analysis identifies warhead- and
+  coverage-specific biases in cysteine-focused chemoproteomics.
+\newblock \emph{Cell Chemical Biology}, 30\penalty0 (7):\penalty0 828–838.e4,
+  2023.
+\newblock ISSN 2451-9456.
+\newblock \doi{10.1016/j.chembiol.2023.06.021}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.chembiol.2023.06.021}.
+
+\bibitem[Xue et~al.(2025)Xue, Liu, Liu, Sun, Li, Chen, Xu, Li, Mao, Yan, Yang,
+  Wang, Hou, Du, and Wang]{Xue_2025}
+Xi~Xue, Xiangying Liu, Xue Liu, Hanyu Sun, Shize Li, Kai Chen, Hanmiao Xu,
+  Liangning Li, Chengxia Mao, Jingjie Yan, Peilan Yang, Baolian Wang, Tingjun
+  Hou, Tingting Du, and Xiaojian Wang.
+\newblock One-shot rational design of covalent drugs with covalentlab.
+\newblock \emph{JACS Au}, 5\penalty0 (11):\penalty0 5676–5689, November 2025.
+\newblock ISSN 2691-3704.
+\newblock \doi{10.1021/jacsau.5c01161}.
+\newblock URL \url{http://dx.doi.org/10.1021/jacsau.5c01161}.
+
+\bibitem[Yan et~al.(2021)Yan, Desai, Boatner, Yen, Cao, Palafox, Jami-Alahmadi,
+  and Backus]{Yan_2021}
+Tianyang Yan, Heta~S. Desai, Lisa~M. Boatner, Stephanie~L. Yen, Jian Cao,
+  Maria~F. Palafox, Yasaman Jami-Alahmadi, and Keriann~M. Backus.
+\newblock Sp3-faims chemoproteomics for high-coverage profiling of the human
+  cysteinome.
+\newblock \emph{ChemBioChem}, 22\penalty0 (10):\penalty0 1841–1851, February
+  2021.
+\newblock ISSN 1439-7633.
+\newblock \doi{10.1002/cbic.202000870}.
+\newblock URL \url{http://dx.doi.org/10.1002/cbic.202000870}.
+
+\bibitem[Zanon et~al.(2025)Zanon, Yu, Musacchio, Lewald, Zollo, Krauskopf,
+  Mrdović, Raunft, Maher, Cigler, Chang, Lang, Toste, Nesvizhskii, and
+  Hacker]{Zanon_2025}
+Patrick R.~A. Zanon, Fengchao Yu, Patricia~Z. Musacchio, Lisa Lewald, Michael
+  Zollo, Kristina Krauskopf, Dario Mrdović, Patrick Raunft, Thomas~E. Maher,
+  Marko Cigler, Christopher~J. Chang, Kathrin Lang, F.~Dean Toste, Alexey~I.
+  Nesvizhskii, and Stephan~M. Hacker.
+\newblock Profiling the proteome-wide selectivity of diverse electrophiles.
+\newblock \emph{Nature Chemistry}, 17\penalty0 (11):\penalty0 1712–1721,
+  October 2025.
+\newblock ISSN 1755-4349.
+\newblock \doi{10.1038/s41557-025-01902-z}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41557-025-01902-z}.
+
+\bibitem[Škrinjar et~al.(2026)Škrinjar, Eberhardt, Studer, Tauriello,
+  Schwede, and Durairaj]{Skrinjar_2026}
+Peter Škrinjar, Jérôme Eberhardt, Gabriel Studer, Gerardo Tauriello, Torsten
+  Schwede, and Janani Durairaj.
+\newblock Evaluating generalization in protein–ligand cofolding methods.
+\newblock \emph{Nature Structural \& Molecular Biology}, 33\penalty0
+  (5):\penalty0 782–794, May 2026.
+\newblock ISSN 1545-9985.
+\newblock \doi{10.1038/s41594-026-01797-5}.
+\newblock URL \url{http://dx.doi.org/10.1038/s41594-026-01797-5}.
+
+\end{thebibliography}

@@ -1,0 +1,116 @@
+{
+ "n_rows": 127241,
+ "n_proteins": 1076,
+ "n_cells": 49590,
+ "engaged_rate": 0.0642,
+ "models": {
+  "C": {
+   "global_auc": 0.6372,
+   "within_protein_auc": 0.5545,
+   "n_proteins_both_classes": 1071,
+   "within_cell_top1": 0.2964,
+   "n_cells": 33978,
+   "within_protein_auc_ci95": [
+    0.5459,
+    0.564
+   ],
+   "within_cell_top1_ci95": [
+    0.2878,
+    0.3055
+   ]
+  },
+  "C+G": {
+   "global_auc": 0.6377,
+   "within_protein_auc": 0.5398,
+   "n_proteins_both_classes": 1071,
+   "within_cell_top1": 0.3175,
+   "n_cells": 33978,
+   "within_protein_auc_ci95": [
+    0.5247,
+    0.5533
+   ],
+   "within_cell_top1_ci95": [
+    0.3072,
+    0.3272
+   ]
+  },
+  "C+G+R": {
+   "global_auc": 0.66,
+   "within_protein_auc": 0.6071,
+   "n_proteins_both_classes": 1071,
+   "within_cell_top1": 0.3173,
+   "n_cells": 33978,
+   "within_protein_auc_ci95": [
+    0.5964,
+    0.6184
+   ],
+   "within_cell_top1_ci95": [
+    0.307,
+    0.327
+   ]
+  },
+  "C+G+R+I": {
+   "global_auc": 0.6591,
+   "within_protein_auc": 0.6069,
+   "n_proteins_both_classes": 1071,
+   "within_cell_top1": 0.3179,
+   "n_cells": 33978,
+   "within_protein_auc_ci95": [
+    0.5955,
+    0.6177
+   ],
+   "within_cell_top1_ci95": [
+    0.3082,
+    0.3274
+   ]
+  }
+ },
+ "delta_within_protein_auc_pp": {
+  "structure": {
+   "point_pp": -1.47,
+   "ci95_pp": [
+    -2.79,
+    -0.1
+   ]
+  },
+  "warhead": {
+   "point_pp": 6.73,
+   "ci95_pp": [
+    5.53,
+    7.79
+   ]
+  },
+  "interaction": {
+   "point_pp": -0.02,
+   "ci95_pp": [
+    -0.22,
+    0.19
+   ]
+  }
+ },
+ "delta_within_cell_top1_pp": {
+  "structure": {
+   "point_pp": 2.11,
+   "ci95_pp": [
+    1.18,
+    2.96
+   ]
+  },
+  "warhead": {
+   "point_pp": -0.02,
+   "ci95_pp": [
+    -0.13,
+    0.08
+   ]
+  },
+  "interaction": {
+   "point_pp": 0.06,
+   "ci95_pp": [
+    -0.23,
+    0.36
+   ]
+  }
+ },
+ "note_top1_chance": "chance Top-1 depends on sites per cell; k median ~2-3",
+ "seed": 20261121
+}

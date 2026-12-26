@@ -1,0 +1,71 @@
+code,drug_name,smiles,primary_class,reactive,all_classes,matched,n_matched,mw
+10a,Dipyrithione,C1=CC=[N+](C(=C1)SSC2=CC=CC=[N+]2[O-])[O-],disulfide,1,disulfide,Disulfide;Aminium Ion,2,252.3
+10b,Lipoic acid,C1CSS[C@@H]1CCCCC(=O)O,disulfide,1,disulfide,Carboxylic Acid;Disulfide,2,206.3
+10c,Disulfiram,CCN(CC)C(=S)SSC(=S)N(CC)CC,disulfide,1,disulfide,Disulfide;Dithiocarbamate,2,296.6
+10d,Fursultiamine,CC1=NC=C(C(=N1)N)CN(C=O)/C(=C(\CCO)/SSCC2CCCO2)/C,disulfide,1,disulfide,Alcohol;Disulfide;Enamine;Alkene,4,398.6
+10e,Romidepsin,C/C=C\1/C(=O)N[C@H](C(=O)O[C@H]\2CC(=O)N[C@@H](C(=O)N[C@H](CSSCC/C=C2)C(=O)N1)C(C)C)C(C)C,disulfide,1,disulfide;michael_acceptor,Vinyl Carbonyl;Disulfide;Ester;Enamine;Amide;Alkene,6,540.7
+10f,Pantethine,CC(C)(CO)[C@H](C(=O)NCCC(=O)NCCSSCCNC(=O)CCNC(=O)[C@@H](C(C)(C)CO)O)O,disulfide,1,disulfide,Alcohol;Disulfide;Amide;Mannich Base 2,4,554.7
+10g,Anethole trithione,COC1=CC=C(C=C1)C2=CC(=S)SS2,none,0,,,0,240.4
+10h,"2,2'-Dibenzothiazyl disulfide",C1=CC=C2C(=C1)N=C(S2)SSC3=NC4=CC=CC=C4S3,disulfide,1,disulfide,Disulfide,1,332.5
+10i,Cystine,C([C@@H](C(=O)O)N)SSC[C@@H](C(=O)O)N,disulfide,1,disulfide,Carboxylic Acid;Disulfide,2,240.3
+10j,Thiram,CN(C)C(=S)SSC(=S)N(C)C,disulfide,1,disulfide,Disulfide;Dithiocarbamate,2,240.4
+10k,Tideglusib,C1=CC=C(C=C1)CN2C(=O)N(SC2=O)C3=CC=CC4=CC=CC=C43,none,0,,,0,334.4
+11a,Afatinib,CN(C)C/C=C/C(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)O[C@H]4CCOC4,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide;Alkene,4,485.9
+11b,Neratinib,CCOC1=C(C=C2C(=C1)N=CC(=C2NC3=CC(=C(C=C3)OCC4=CC=CC=N4)Cl)C#N)NC(=O)/C=C/CN(C)C,michael_acceptor,1,michael_acceptor,Nitrile;Vinyl Carbonyl;Aryl Halide;Amide;Alkene,5,557.1
+11c,Avitinib,CN1CCN(CC1)C2=C(C=C(C=C2)NC3=NC4=C(C=CN4)C(=N3)OC5=CC=CC(=C5)NC(=O)C=C)F,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide,3,487.5
+11d,Ibrutinib,C=CC(=O)N1CCC[C@H](C1)N2C3=NC=NC(=C3C(=N2)C4=CC=C(C=C4)OC5=CC=CC=C5)N,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Amide,2,440.5
+11f,CO-1686/Rociletinib,CC(=O)N1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)NC4=CC(=CC=C4)NC(=O)C=C)C(F)(F)F)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Alkyl Halide;Amide,3,555.6
+11g,PD 168393,C=CC(=O)NC1=CC2=C(C=C1)N=CN=C2NC3=CC(=CC=C3)Br,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide,3,369.2
+11h,PF-299804/Dacomitinib,COC1=C(C=C2C(=C1)N=CN=C2NC3=CC(=C(C=C3)F)Cl)NC(=O)/C=C/CN4CCCCC4,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide;Alkene,4,469.9
+11i,BMX-IN-1,CC1=C(C=C(C=C1)N2C(=O)C=CC3=CN=C4C=CC(=CC4=C32)C5=CC=C(C=C5)NS(=O)(=O)C)NC(=O)C=C,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Amide,2,524.6
+11j,TAS 120/Futibatinib,COC1=CC(=CC(=C1)C#CC2=NN(C3=NC=NC(=C23)N)[C@H]4CCN(C4)C(=O)C=C)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Alkyne;Amide,3,418.5
+11l,JNK Inhibitor XVI,CC1=C(C=CC(=C1)NC(=O)C2=CC(=CC=C2)NC(=O)/C=C/CN(C)C)NC3=NC=CC(=N3)C4=CN=CC=C4,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Amide;Alkene,3,507.6
+11m,AVL-292/Spebrutinib,COCCOC1=CC=C(C=C1)NC2=NC=C(C(=N2)NC3=CC(=CC=C3)NC(=O)C=C)F,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide,3,423.4
+11n,WZ 4002,CN1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)OC4=CC=CC(=C4)NC(=O)C=C)Cl)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide,3,495.0
+11o,AZD 9291/Osimertinib,CN1C=C(C2=CC=CC=C21)C3=NC(=NC=C3)NC4=C(C=C(C(=C4)NC(=O)C=C)N(C)CCN(C)C)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Amide,2,499.6
+11p,HKI 357,CCOC1=C(C=C2C(=C1)N=CC(=C2NC3=CC(=C(C=C3)OCC4=CC(=CC=C4)F)Cl)C#N)NC(=O)/C=C/CN(C)C,michael_acceptor,1,michael_acceptor,Nitrile;Vinyl Carbonyl;Aryl Halide;Amide;Alkene,5,574.1
+1a,Deferidone,,unresolved,0,,,0,
+1b,Etacrynic acid,CCC(=C)C(=O)C1=C(C(=C(C=C1)OCC(=O)O)Cl)Cl,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Carboxylic Acid;Aryl Halide;Aryloxymethyl Carbonyl,5,303.1
+1c,Oxymetholone,C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C)O)CC[C@@H]4[C@@]3(C/C(=C/O)/C(=O)C4)C,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Alcohol,3,332.5
+1d,Parthenolide,C/C/1=C\CC[C@@]2([C@@H](O2)[C@@H]3[C@@H](CC1)C(=C)C(=O)O3)C,michael_acceptor,1,michael_acceptor;epoxide_like,Epoxide;Vinyl Carbonyl;Gamma-Lactone;Ester;Alkene,5,248.3
+1e,Enzacamene,CC1=CC=C(C=C1)/C=C/2\C3CCC(C2=O)(C3(C)C)C,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Alkene,3,254.4
+1f,Betamethasone,C[C@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Alcohol;Alkyl Halide;Alkene,5,392.5
+1g,Deflazacort,CC1=N[C@@]2([C@H](O1)C[C@@H]3[C@@]2(C[C@@H]([C@H]4[C@H]3CCC5=CC(=O)C=C[C@]45C)O)C)C(=O)COC(=O)C,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Alcohol;Acyloxymethyl Carbonyl;Ester;Aryloxymethyl Carbonyl;Isonitrile;Alkene,8,441.5
+1h,Limaprost,CCCC[C@H](C)C[C@@H](/C=C/[C@H]1[C@@H](CC(=O)[C@@H]1CCCC/C=C/C(=O)O)O)O,michael_acceptor,1,michael_acceptor,Ketone;Vinyl Carbonyl;Alcohol;Carboxylic Acid;Alkene,5,380.5
+2a,Entacapone,CCN(CC)C(=O)/C(=C/C1=CC(=C(C(=C1)O)O)[N+](=O)[O-])/C#N,nitroaromatic,1,nitroaromatic;michael_acceptor,Alpha-Cyanovinyl Carbonyl;Nitrile;Nitroarene;Vinyl Carbonyl;Alcohol;Amide;Catechol;Alkene;Nitrosoarene;Alpha-Cyanovinyl,10,305.3
+2b,Crotamiton,CCN(C1=CC=CC=C1C)C(=O)C=CC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Amide;Alkene,3,203.3
+2c,Rifaximin,C[C@H]1/C=C/C=C(\C(=O)NC2=C(C3=C(C4=C(C(=C3O)C)O[C@@](C4=O)(O/C=C/[C@@H]([C@H]([C@H]([C@@H]([C@@H]([C@@H]([C@H]1O)C)O)C)OC(=O)C)C)OC)C)C5=C2N6C=CC(=CC6=N5)C)O)/C,michael_acceptor,1,michael_acceptor,Ketone;Mannich Base;Vinyl Carbonyl;Alcohol;Ester;Butadienyl Carbonyl;Amide;Aryloxymethyl Carbonyl;Acetal;Alkene;Glyoxal Hemiketal,11,785.9
+2d,Tranilast,COC1=C(C=C(C=C1)/C=C/C(=O)NC2=CC=CC=C2C(=O)O)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Carboxylic Acid;Amide;Catechol;Alkene,5,327.3
+2e,Belinostat,C1=CC=C(C=C1)NS(=O)(=O)C2=CC=CC(=C2)/C=C/C(=O)NO,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Alkene,2,318.4
+3a,α-Amyl cinnamaldehyde,CCCCCC(=CC1=CC=CC=C1)C=O,aldehyde,1,aldehyde,Aldehyde;Alkene,2,202.3
+3b,Cinnamaldehyde,C1=CC=C(C=C1)/C=C/C=O,aldehyde,1,aldehyde,Aldehyde;Alkene,2,132.2
+4a,Dimethyl fumarate,COC(=O)/C=C/C(=O)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Ester;Alkene,3,144.1
+4b,Monomethyl  fumarate,COC(=O)/C=C/C(=O)O,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Carboxylic Acid;Ester;Alkene,4,130.1
+4c,Diroximel Fumarete,COC(=O)/C=C/C(=O)OCCN1C(=O)CCC1=O,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Ester;Gamma-Lactam;Amide;Alkene,5,255.2
+4d,Oseltamivir,CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Ester;Amide;Alkene,4,312.4
+4e,Octinoxate,CCCCC(CC)COC(=O)/C=C/C1=CC=C(C=C1)OC,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Ester;Alkene,3,290.4
+4f,Lacidipine,CCOC(=O)C1=C(NC(=C(C1C2=CC=CC=C2/C=C/C(=O)OC(C)(C)C)C(=O)OCC)C)C,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Ester;Enamine;Alkene,4,455.6
+5a,Rilpivirine,CC1=CC(=CC(=C1NC2=NC(=NC=C2)NC3=CC=C(C=C3)C#N)C)/C=C/C#N,none,0,,Nitrile;Alkene,2,366.4
+5b,Teriflunomide,C/C(=C(\C#N)/C(=O)NC1=CC=C(C=C1)C(F)(F)F)/O,michael_acceptor,1,michael_acceptor,Alpha-Cyanovinyl Carbonyl;Nitrile;Vinyl Carbonyl;Alkyl Halide;Amide;Alkene;Alpha-Cyanovinyl,7,270.2
+5c,Levosimendan,C[C@@H]1CC(=O)NN=C1C2=CC=C(C=C2)NN=C(C#N)C#N,none,0,,Nitrile;Hydrazide,2,280.3
+6a,Streptozocin,CN(C(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O)O)N=O,nitrosourea,1,nitrosourea,Alcohol;Hydrazide;Carbamide;Hemiacetal;Nitrosourea(custom),5,265.2
+6b,Lomustine,C1CCC(CC1)NC(=O)N(CCCl)N=O,nitrosourea,1,nitrosourea,Alkyl Halide;Hydrazide;Carbamide;Nitrosourea(custom),4,233.7
+6c,Carmustine,C(CCl)NC(=O)N(CCCl)N=O,nitrosourea,1,nitrosourea,Alkyl Halide;Hydrazide;Carbamide;Nitrosourea(custom),4,214.1
+7a,Nitrofural,C1=C(OC(=C1)[N+](=O)[O-])/C=N/NC(=O)N,nitroaromatic,1,nitroaromatic,Nitroarene;Hydrazide;Furan;Nitrosoarene,4,198.1
+7b,Nifurtimox,CC1CS(=O)(=O)CCN1/N=C/C2=CC=C(O2)[N+](=O)[O-],nitroaromatic,1,nitroaromatic,Nitroarene;Aryl Sulfone;Furan;Nitrosoarene;Sulfone,5,287.3
+8a,Tiotropium,C[N+]1([C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)C(C4=CC=CS4)(C5=CC=CS5)O)C,epoxide_like,1,epoxide_like,Epoxide;Alcohol;Ester;Aminium Ion,4,392.5
+8b,Trilostane,C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CC[C@]45[C@@]3(CC(=C([C@H]4O5)O)C#N)C,michael_acceptor,1,michael_acceptor;epoxide_like,Epoxide;Nitrile;Alcohol;Alkene;Alpha-Cyanovinyl,5,329.4
+8c,Carfilzomib,CC(C)C[C@@H](C(=O)[C@]1(CO1)C)NC(=O)[C@H](CC2=CC=CC=C2)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC3=CC=CC=C3)NC(=O)CN4CCOCC4,epoxide_like,1,epoxide_like,Ketone;Epoxide;Amide;Aryloxymethyl Carbonyl,4,719.9
+8d,Methscopolamine,C[N+]1([C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)[C@H](CO)C4=CC=CC=C4)C,epoxide_like,1,epoxide_like,Epoxide;Alcohol;Ester;Aminium Ion,4,318.4
+8e,Eplerenone,C[C@]12CCC(=O)C=C1C[C@H]([C@@H]3[C@]24[C@H](O4)C[C@]5([C@H]3CC[C@@]56CCC(=O)O6)C)C(=O)OC,michael_acceptor,1,michael_acceptor;epoxide_like,Ketone;Epoxide;Vinyl Carbonyl;Gamma-Lactone;Ester;Alkene,6,414.5
+8f,Ixabepilone,C[C@H]1CCC[C@@]2([C@@H](O2)C[C@H](NC(=O)C[C@@H](C(C(=O)[C@@H]([C@H]1O)C)(C)C)O)/C(=C/C3=CSC(=N3)C)/C)C,epoxide_like,1,epoxide_like,Ketone;Epoxide;Alcohol;Amide;Alkene,5,506.7
+8g,Natamycin,C[C@@H]1C/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H](C[C@@H]3[C@H](O3)/C=C/C(=O)O1)O)O)O)C(=O)O)O[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)C)O)N)O,michael_acceptor,1,michael_acceptor;epoxide_like,Epoxide;Vinyl Carbonyl;Alcohol;Carboxylic Acid;Ester;Acetal;Hemiacetal;Alkene,8,665.7
+8h,Scopolamine,CN1[C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)[C@H](CO)C4=CC=CC=C4,epoxide_like,1,epoxide_like,Epoxide;Alcohol;Ester,3,303.4
+8i,Mupirocin,C[C@H]([C@H]1[C@@H](O1)C[C@H]2CO[C@H]([C@@H]([C@@H]2O)O)C/C(=C/C(=O)OCCCCCCCCC(=O)O)/C)[C@H](C)O,michael_acceptor,1,michael_acceptor;epoxide_like,Epoxide;Vinyl Carbonyl;Alcohol;Carboxylic Acid;Ester;Alkene,6,500.6
+8j,Fosfomycin,C[C@H]1[C@H](O1)P(=O)(O)O,epoxide_like,1,epoxide_like,Epoxide;Phosphonate,2,138.1
+9a,Clobetasol propionate,CCC(=O)O[C@@]1([C@H](C[C@@H]2[C@@]1(C[C@@H]([C@]3([C@H]2CCC4=CC(=O)C=C[C@@]43C)F)O)C)C)C(=O)CCl,michael_acceptor,1,michael_acceptor;halo_carbonyl,Ketone;Halomethyl Carbonyl;Vinyl Carbonyl;Alcohol;Acyloxymethyl Carbonyl;Ester;Alkyl Halide;Aryloxymethyl Carbonyl;Alkene,9,467.0
+9b,Clobetasone butyrate,CCCC(=O)O[C@@]1([C@H](C[C@@H]2[C@@]1(CC(=O)[C@]3([C@H]2CCC4=CC(=O)C=C[C@@]43C)F)C)C)C(=O)CCl,michael_acceptor,1,michael_acceptor;halo_carbonyl,Ketone;Halomethyl Carbonyl;Vinyl Carbonyl;Acyloxymethyl Carbonyl;Ester;Alkyl Halide;Aryloxymethyl Carbonyl;Alkene,8,479.0
+9c,Halcinonide,C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@]2([C@H](C[C@]4([C@H]3C[C@@H]5[C@]4(OC(O5)(C)C)C(=O)CCl)C)O)F,michael_acceptor,1,michael_acceptor;halo_carbonyl,Ketone;Halomethyl Carbonyl;Vinyl Carbonyl;Alcohol;Alkyl Halide;Aryloxymethyl Carbonyl;Acetal;Alkene,8,455.0
+9d,Mometasone furoate,C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CCl)OC(=O)C5=CC=CO5)C)O)Cl)C,michael_acceptor,1,michael_acceptor;halo_carbonyl,Ketone;Halomethyl Carbonyl;Vinyl Carbonyl;Alcohol;Acyloxymethyl Carbonyl;Ester;Alkyl Halide;Aryloxymethyl Carbonyl;Furan;Alkene,10,521.4
+G12C,K-Ras,,unresolved,0,,,0,
+hydrochloride,Canertinib,C=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OCCCN4CCOCC4,michael_acceptor,1,michael_acceptor,Vinyl Carbonyl;Aryl Halide;Amide,3,485.9

@@ -1,0 +1,11 @@
+{
+ "n_proteins": 818,
+ "within_drug_tau_median": 0.3482,
+ "within_drug_tau_q25": 0.1667,
+ "within_drug_tau_q75": 0.5367,
+ "across_drug_tau_median": 0.2079,
+ "across_drug_tau_q25": -0.2341,
+ "across_drug_tau_q75": 0.3667,
+ "ratio_across_over_within": 0.5971,
+ "data_source": "MOESM5 (in cellulo, up to 6 replicates, 5 drugs)"
+}

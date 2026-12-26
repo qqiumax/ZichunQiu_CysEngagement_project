@@ -1,0 +1,23 @@
+{
+  "status": "post hoc exploratory association; not causal",
+  "model": "unweighted binomial GLM, measurement covariates C + eligible token indicators; protein-cluster robust covariance; BH across estimable eligible classes",
+  "n_rows": 127241,
+  "n_sites": 5655,
+  "n_proteins": 1076,
+  "n_unique_L0_tokens_all_sites": 1504,
+  "eligibility": "at least 50 frozen cysteine sites and at least 10 proteins",
+  "n_eligible_classes": 51,
+  "eligible_sites": 6409,
+  "eligible_row_coverage": 0.30137298512271987,
+  "reference": "all noneligible classes pooled plus eligible classes with zero indicator due to no observations in structured subset",
+  "raw_engaged_rows": 8165,
+  "n_estimable_or": 49,
+  "zero_event_classes_not_estimable": [
+    1229,
+    833
+  ],
+  "fdr_significant_q005": 0,
+  "nominal_p005": 3,
+  "within_protein_bootstrap_replicates": 200,
+  "note": "token_L0 is a static P=1 AlphaFold backbone code; no ensemble inference"
+}

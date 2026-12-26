@@ -1,0 +1,77 @@
+{
+ "n_rows": 127241,
+ "clustering": {
+  "joint_chi2_protein_only": 5.271,
+  "p_protein_only": 0.627,
+  "joint_chi2_compound_only": 327.918,
+  "p_compound_only": 0.0,
+  "joint_chi2_cgm_twoway": -19.083,
+  "p_cgm_twoway": 1.0,
+  "cgm_note": "CGM \u7ec4\u5408\u7ed9\u51fa\u8d1f\u65b9\u5dee\uff0c\u8bf4\u660e\u8be5\u5757\u975e\u6b63\u5b9a\uff0c\u6539\u4ee5\u5316\u5408\u7269\u805a\u7c7b\u4e3a\u4fdd\u5b88\u53e3\u5f84",
+  "n_terms": 7
+ },
+ "positive_control": {
+  "OR_1.5": {
+   "mean_recovered_OR": 1.4,
+   "coverage_of_truth": 0.92,
+   "power_detect_nonunity": 0.58
+  },
+  "OR_2.0": {
+   "mean_recovered_OR": 2.03,
+   "coverage_of_truth": 0.92,
+   "power_detect_nonunity": 1.0
+  },
+  "OR_3.0": {
+   "mean_recovered_OR": 3.189,
+   "coverage_of_truth": 0.75,
+   "power_detect_nonunity": 1.0
+  }
+ },
+ "leave_class_out": {
+  "aldehyde": {
+   "leave_class_out_within_protein_auc": 0.5064,
+   "n_obs": 5893,
+   "n_proteins": 265
+  },
+  "disulfide": {
+   "leave_class_out_within_protein_auc": 0.5549,
+   "n_obs": 19098,
+   "n_proteins": 575
+  },
+  "epoxide_like": {
+   "leave_class_out_within_protein_auc": 0.5432,
+   "n_obs": 11847,
+   "n_proteins": 618
+  },
+  "michael_acceptor": {
+   "leave_class_out_within_protein_auc": 0.543,
+   "n_obs": 62306,
+   "n_proteins": 988
+  },
+  "nitroaromatic": {
+   "leave_class_out_within_protein_auc": 0.5668,
+   "n_obs": 7129,
+   "n_proteins": 313
+  },
+  "nitrosourea": {
+   "leave_class_out_within_protein_auc": 0.5252,
+   "n_obs": 9106,
+   "n_proteins": 401
+  },
+  "none": {
+   "leave_class_out_within_protein_auc": 0.5631,
+   "n_obs": 9951,
+   "n_proteins": 407
+  },
+  "unresolved": {
+   "leave_class_out_within_protein_auc": 0.6243,
+   "n_obs": 1911,
+   "n_proteins": 70
+  }
+ },
+ "seed": 20261121,
+ "mde_at_80pct_power": {
+  "OR": 1.7,
+  "method": "\u5728 log-OR \u4e0a\u4e8e OR=1.5(\u529f\u65480.58) \u4e0e OR=2.0(\u529f\u65481.00) \u4e4b\u95f4\u7ebf\u6027\u63d2\u503c"
+ }
+}

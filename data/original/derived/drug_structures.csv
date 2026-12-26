@@ -1,0 +1,71 @@
+code,drug_name_raw,query_name,cid,smiles,source
+10a,Dipyrithione,Dipyrithione,3109.0,C1=CC=[N+](C(=C1)SSC2=CC=CC=[N+]2[O-])[O-],pubchem
+10b,Lipoic acid,Lipoic acid,6112.0,C1CSS[C@@H]1CCCCC(=O)O,pubchem
+10c,Disulfiram,Disulfiram,3117.0,CCN(CC)C(=S)SSC(=S)N(CC)CC,pubchem
+10d,Fursultiamine,Fursultiamine,3002119.0,CC1=NC=C(C(=N1)N)CN(C=O)/C(=C(\CCO)/SSCC2CCCO2)/C,pubchem
+10e,Romidepsin,Romidepsin,5352062.0,C/C=C\1/C(=O)N[C@H](C(=O)O[C@H]\2CC(=O)N[C@@H](C(=O)N[C@H](CSSCC/C=C2)C(=O)N1)C(C)C)C(C)C,pubchem
+10f,Pantethine,Pantethine,452306.0,CC(C)(CO)[C@H](C(=O)NCCC(=O)NCCSSCCNC(=O)CCNC(=O)[C@@H](C(C)(C)CO)O)O,pubchem
+10g,Anethole trithione,Anethole trithione,2194.0,COC1=CC=C(C=C1)C2=CC(=S)SS2,pubchem
+10h,"2,2'-Dibenzothiazyl disulfide","2,2'-Dibenzothiazyl disulfide",8447.0,C1=CC=C2C(=C1)N=C(S2)SSC3=NC4=CC=CC=C4S3,pubchem
+10i,Cystine,Cystine,67678.0,C([C@@H](C(=O)O)N)SSC[C@@H](C(=O)O)N,pubchem
+10j,Thiram,Thiram,5455.0,CN(C)C(=S)SSC(=S)N(C)C,pubchem
+10k,Tideglusib,Tideglusib,11313622.0,C1=CC=C(C=C1)CN2C(=O)N(SC2=O)C3=CC=CC4=CC=CC=C43,pubchem
+11a,Afatinib,Afatinib,10184653.0,CN(C)C/C=C/C(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)O[C@H]4CCOC4,pubchem
+11b,Neratinib,Neratinib,9915743.0,CCOC1=C(C=C2C(=C1)N=CC(=C2NC3=CC(=C(C=C3)OCC4=CC=CC=N4)Cl)C#N)NC(=O)/C=C/CN(C)C,pubchem
+11c,Avitinib,Avitinib,72734520.0,CN1CCN(CC1)C2=C(C=C(C=C2)NC3=NC4=C(C=CN4)C(=N3)OC5=CC=CC(=C5)NC(=O)C=C)F,pubchem
+11d,Ibrutinib,Ibrutinib,24821094.0,C=CC(=O)N1CCC[C@H](C1)N2C3=NC=NC(=C3C(=N2)C4=CC=C(C=C4)OC5=CC=CC=C5)N,pubchem
+11f,CO-1686/Rociletinib,Rociletinib,57335384.0,CC(=O)N1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)NC4=CC(=CC=C4)NC(=O)C=C)C(F)(F)F)OC,pubchem
+11g,PD 168393,PD 168393,4708.0,C=CC(=O)NC1=CC2=C(C=C1)N=CN=C2NC3=CC(=CC=C3)Br,pubchem
+11h,PF-299804/Dacomitinib,Dacomitinib,11511120.0,COC1=C(C=C2C(=C1)N=CN=C2NC3=CC(=C(C=C3)F)Cl)NC(=O)/C=C/CN4CCCCC4,pubchem
+11i,BMX-IN-1,BMX-IN-1,71576693.0,CC1=C(C=C(C=C1)N2C(=O)C=CC3=CN=C4C=CC(=CC4=C32)C5=CC=C(C=C5)NS(=O)(=O)C)NC(=O)C=C,pubchem
+11j,TAS 120/Futibatinib,Futibatinib,71621331.0,COC1=CC(=CC(=C1)C#CC2=NN(C3=NC=NC(=C23)N)[C@H]4CCN(C4)C(=O)C=C)OC,pubchem
+11l,JNK Inhibitor XVI,JNK Inhibitor XVI,57340686.0,CC1=C(C=CC(=C1)NC(=O)C2=CC(=CC=C2)NC(=O)/C=C/CN(C)C)NC3=NC=CC(=N3)C4=CN=CC=C4,pubchem
+11m,AVL-292/Spebrutinib,Spebrutinib,59174488.0,COCCOC1=CC=C(C=C1)NC2=NC=C(C(=N2)NC3=CC(=CC=C3)NC(=O)C=C)F,pubchem
+11n,WZ 4002,WZ 4002,44607530.0,CN1CCN(CC1)C2=CC(=C(C=C2)NC3=NC=C(C(=N3)OC4=CC=CC(=C4)NC(=O)C=C)Cl)OC,pubchem
+11o,AZD 9291/Osimertinib,Osimertinib,71496458.0,CN1C=C(C2=CC=CC=C21)C3=NC(=NC=C3)NC4=C(C=C(C(=C4)NC(=O)C=C)N(C)CCN(C)C)OC,pubchem
+11p,HKI 357,HKI 357,11238512.0,CCOC1=C(C=C2C(=C1)N=CC(=C2NC3=CC(=C(C=C3)OCC4=CC(=CC=C4)F)Cl)C#N)NC(=O)/C=C/CN(C)C,pubchem
+1a,Deferidone,Deferidone,,,fail
+1b,Etacrynic acid,Etacrynic acid,3278.0,CCC(=C)C(=O)C1=C(C(=C(C=C1)OCC(=O)O)Cl)Cl,pubchem
+1c,Oxymetholone,Oxymetholone,5281034.0,C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C)O)CC[C@@H]4[C@@]3(C/C(=C/O)/C(=O)C4)C,pubchem
+1d,Parthenolide,Parthenolide,6473881.0,C/C/1=C\CC[C@@]2([C@@H](O2)[C@@H]3[C@@H](CC1)C(=C)C(=O)O3)C,pubchem
+1e,Enzacamene,Enzacamene,6434217.0,CC1=CC=C(C=C1)/C=C/2\C3CCC(C2=O)(C3(C)C)C,pubchem
+1f,Betamethasone,Betamethasone,9782.0,C[C@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C,pubchem
+1g,Deflazacort,Deflazacort,189821.0,CC1=N[C@@]2([C@H](O1)C[C@@H]3[C@@]2(C[C@@H]([C@H]4[C@H]3CCC5=CC(=O)C=C[C@]45C)O)C)C(=O)COC(=O)C,pubchem
+1h,Limaprost,Limaprost,6438378.0,CCCC[C@H](C)C[C@@H](/C=C/[C@H]1[C@@H](CC(=O)[C@@H]1CCCC/C=C/C(=O)O)O)O,pubchem
+2a,Entacapone,Entacapone,5281081.0,CCN(CC)C(=O)/C(=C/C1=CC(=C(C(=C1)O)O)[N+](=O)[O-])/C#N,pubchem
+2b,Crotamiton,Crotamiton,2883.0,CCN(C1=CC=CC=C1C)C(=O)C=CC,pubchem
+2c,Rifaximin,Rifaximin,6436173.0,C[C@H]1/C=C/C=C(\C(=O)NC2=C(C3=C(C4=C(C(=C3O)C)O[C@@](C4=O)(O/C=C/[C@@H]([C@H]([C@H]([C@@H]([C@@H]([C@@H]([C@H]1O)C)O)C)OC(=O)C)C)OC)C)C5=C2N6C=CC(=CC6=N5)C)O)/C,pubchem
+2d,Tranilast,Tranilast,5282230.0,COC1=C(C=C(C=C1)/C=C/C(=O)NC2=CC=CC=C2C(=O)O)OC,pubchem
+2e,Belinostat,Belinostat,6918638.0,C1=CC=C(C=C1)NS(=O)(=O)C2=CC=CC(=C2)/C=C/C(=O)NO,pubchem
+3a,α-Amyl cinnamaldehyde,alpha-Amylcinnamaldehyde,31209.0,CCCCCC(=CC1=CC=CC=C1)C=O,pubchem
+3b,Cinnamaldehyde,Cinnamaldehyde,637511.0,C1=CC=C(C=C1)/C=C/C=O,pubchem
+4a,Dimethyl fumarate,Dimethyl fumarate,637568.0,COC(=O)/C=C/C(=O)OC,pubchem
+4b,Monomethyl  fumarate,Monomethyl fumarate,5369209.0,COC(=O)/C=C/C(=O)O,pubchem
+4c,Diroximel Fumarete,Diroximel fumarate,73330464.0,COC(=O)/C=C/C(=O)OCCN1C(=O)CCC1=O,pubchem
+4d,Oseltamivir,Oseltamivir,65028.0,CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC,pubchem
+4e,Octinoxate,Octinoxate,5355130.0,CCCCC(CC)COC(=O)/C=C/C1=CC=C(C=C1)OC,pubchem
+4f,Lacidipine,Lacidipine,5311217.0,CCOC(=O)C1=C(NC(=C(C1C2=CC=CC=C2/C=C/C(=O)OC(C)(C)C)C(=O)OCC)C)C,pubchem
+5a,Rilpivirine,Rilpivirine,6451164.0,CC1=CC(=CC(=C1NC2=NC(=NC=C2)NC3=CC=C(C=C3)C#N)C)/C=C/C#N,pubchem
+5b,Teriflunomide,Teriflunomide,54684141.0,C/C(=C(\C#N)/C(=O)NC1=CC=C(C=C1)C(F)(F)F)/O,pubchem
+5c,Levosimendan,Levosimendan,3033825.0,C[C@@H]1CC(=O)NN=C1C2=CC=C(C=C2)NN=C(C#N)C#N,pubchem
+6a,Streptozocin,Streptozocin,29327.0,CN(C(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O)O)N=O,pubchem
+6b,Lomustine,Lomustine,3950.0,C1CCC(CC1)NC(=O)N(CCCl)N=O,pubchem
+6c,Carmustine,Carmustine,2578.0,C(CCl)NC(=O)N(CCCl)N=O,pubchem
+7a,Nitrofural,Nitrofural,5447130.0,C1=C(OC(=C1)[N+](=O)[O-])/C=N/NC(=O)N,pubchem
+7b,Nifurtimox,Nifurtimox,6842999.0,CC1CS(=O)(=O)CCN1/N=C/C2=CC=C(O2)[N+](=O)[O-],pubchem
+8a,Tiotropium,Tiotropium,5487427.0,C[N+]1([C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)C(C4=CC=CS4)(C5=CC=CS5)O)C,pubchem
+8b,Trilostane,Trilostane,656583.0,C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CC[C@]45[C@@]3(CC(=C([C@H]4O5)O)C#N)C,pubchem
+8c,Carfilzomib,Carfilzomib,11556711.0,CC(C)C[C@@H](C(=O)[C@]1(CO1)C)NC(=O)[C@H](CC2=CC=CC=C2)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC3=CC=CC=C3)NC(=O)CN4CCOCC4,pubchem
+8d,Methscopolamine,Methscopolamine,71183.0,C[N+]1([C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)[C@H](CO)C4=CC=CC=C4)C,pubchem
+8e,Eplerenone,Eplerenone,443872.0,C[C@]12CCC(=O)C=C1C[C@H]([C@@H]3[C@]24[C@H](O4)C[C@]5([C@H]3CC[C@@]56CCC(=O)O6)C)C(=O)OC,pubchem
+8f,Ixabepilone,Ixabepilone,6445540.0,C[C@H]1CCC[C@@]2([C@@H](O2)C[C@H](NC(=O)C[C@@H](C(C(=O)[C@@H]([C@H]1O)C)(C)C)O)/C(=C/C3=CSC(=N3)C)/C)C,pubchem
+8g,Natamycin,Natamycin,5284447.0,C[C@@H]1C/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H](C[C@@H]3[C@H](O3)/C=C/C(=O)O1)O)O)O)C(=O)O)O[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)C)O)N)O,pubchem
+8h,Scopolamine,Scopolamine,3000322.0,CN1[C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)[C@H](CO)C4=CC=CC=C4,pubchem
+8i,Mupirocin,Mupirocin,446596.0,C[C@H]([C@H]1[C@@H](O1)C[C@H]2CO[C@H]([C@@H]([C@@H]2O)O)C/C(=C/C(=O)OCCCCCCCCC(=O)O)/C)[C@H](C)O,pubchem
+8j,Fosfomycin,Fosfomycin,446987.0,C[C@H]1[C@H](O1)P(=O)(O)O,pubchem
+9a,Clobetasol propionate,Clobetasol propionate,32798.0,CCC(=O)O[C@@]1([C@H](C[C@@H]2[C@@]1(C[C@@H]([C@]3([C@H]2CCC4=CC(=O)C=C[C@@]43C)F)O)C)C)C(=O)CCl,pubchem
+9b,Clobetasone butyrate,Clobetasone butyrate,71386.0,CCCC(=O)O[C@@]1([C@H](C[C@@H]2[C@@]1(CC(=O)[C@]3([C@H]2CCC4=CC(=O)C=C[C@@]43C)F)C)C)C(=O)CCl,pubchem
+9c,Halcinonide,Halcinonide,443943.0,C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@]2([C@H](C[C@]4([C@H]3C[C@@H]5[C@]4(OC(O5)(C)C)C(=O)CCl)C)O)F,pubchem
+9d,Mometasone furoate,Mometasone furoate,441336.0,C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CCl)OC(=O)C5=CC=CO5)C)O)Cl)C,pubchem
+G12C,K-Ras,K-Ras,,,fail
+hydrochloride,Canertinib,Canertinib,156414.0,C=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OCCCN4CCOCC4,pubchem

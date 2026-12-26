@@ -1,0 +1,401 @@
+{
+ "cutoff": 1.1554,
+ "datasets": {
+  "full": {
+   "n_rows": 127241,
+   "n_proteins": 1076,
+   "engaged_rate": 0.0642,
+   "models": {
+    "C": {
+     "global_auc": 0.6372,
+     "within_protein_auc": 0.5545,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5389,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.2964,
+     "n_top1_cells": 33978
+    },
+    "C+G": {
+     "global_auc": 0.6377,
+     "within_protein_auc": 0.5398,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5407,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.3175,
+     "n_top1_cells": 33978
+    },
+    "C+G+class": {
+     "global_auc": 0.6448,
+     "within_protein_auc": 0.5693,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5404,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.3186,
+     "n_top1_cells": 33978
+    },
+    "C+G+reactivity": {
+     "global_auc": 0.6595,
+     "within_protein_auc": 0.6055,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5408,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.3176,
+     "n_top1_cells": 33978
+    },
+    "C+G+R": {
+     "global_auc": 0.66,
+     "within_protein_auc": 0.6071,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5411,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.3173,
+     "n_top1_cells": 33978
+    },
+    "C+G+R+I": {
+     "global_auc": 0.6591,
+     "within_protein_auc": 0.6069,
+     "n_proteins": 1071,
+     "within_compound_auc": 0.5389,
+     "n_compound_cells": 6295,
+     "within_compound_top1": 0.3179,
+     "n_top1_cells": 33978
+    }
+   },
+   "ci95": {
+    "C": {
+     "wp": [
+      0.5475,
+      0.5637
+     ],
+     "wc": [
+      0.5235,
+      0.5537
+     ]
+    },
+    "C+G": {
+     "wp": [
+      0.5245,
+      0.5544
+     ],
+     "wc": [
+      0.5196,
+      0.5659
+     ]
+    },
+    "C+G+class": {
+     "wp": [
+      0.5559,
+      0.5815
+     ],
+     "wc": [
+      0.5206,
+      0.5665
+     ]
+    },
+    "C+G+reactivity": {
+     "wp": [
+      0.5958,
+      0.6177
+     ],
+     "wc": [
+      0.5196,
+      0.565
+     ]
+    },
+    "C+G+R": {
+     "wp": [
+      0.5982,
+      0.6198
+     ],
+     "wc": [
+      0.5195,
+      0.5657
+     ]
+    },
+    "C+G+R+I": {
+     "wp": [
+      0.5969,
+      0.6188
+     ],
+     "wc": [
+      0.5204,
+      0.5629
+     ]
+    }
+   },
+   "delta_within_protein_auc_pp": {
+    "structure": {
+     "point_pp": -1.47,
+     "ci95_pp": [
+      -3.02,
+      0.04
+     ],
+     "ci_lower_magnitude_pp": 3.02
+    },
+    "warhead_block": {
+     "point_pp": 6.73,
+     "ci95_pp": [
+      5.46,
+      7.94
+     ]
+    },
+    "class_only": {
+     "point_pp": 2.95,
+     "ci95_pp": [
+      2.16,
+      3.64
+     ]
+    },
+    "reactivity_only": {
+     "point_pp": 6.57,
+     "ci95_pp": [
+      5.34,
+      7.82
+     ]
+    },
+    "interaction": {
+     "point_pp": -0.02,
+     "ci95_pp": [
+      -0.23,
+      0.19
+     ]
+    }
+   },
+   "delta_within_compound_auc_pp": {
+    "structure": {
+     "point_pp": 0.18,
+     "ci95_pp": [
+      -1.58,
+      3.38
+     ]
+    },
+    "warhead_block": {
+     "point_pp": 0.04,
+     "ci95_pp": [
+      -0.12,
+      0.2
+     ]
+    },
+    "class_only": {
+     "point_pp": -0.03,
+     "ci95_pp": [
+      -0.11,
+      0.22
+     ]
+    },
+    "reactivity_only": {
+     "point_pp": 0.01,
+     "ci95_pp": [
+      -0.2,
+      0.19
+     ]
+    },
+    "interaction": {
+     "point_pp": -0.22,
+     "ci95_pp": [
+      -0.77,
+      0.24
+     ]
+    }
+   }
+  },
+  "strict": {
+   "n_rows": 48544,
+   "n_proteins": 1060,
+   "engaged_rate": 0.0308,
+   "models": {
+    "C": {
+     "global_auc": 0.6954,
+     "within_protein_auc": 0.6842,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6997,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4683,
+     "n_top1_cells": 11385
+    },
+    "C+G": {
+     "global_auc": 0.6898,
+     "within_protein_auc": 0.6813,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6826,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4513,
+     "n_top1_cells": 11385
+    },
+    "C+G+class": {
+     "global_auc": 0.6975,
+     "within_protein_auc": 0.7064,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6789,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4516,
+     "n_top1_cells": 11385
+    },
+    "C+G+reactivity": {
+     "global_auc": 0.7133,
+     "within_protein_auc": 0.7422,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6768,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4509,
+     "n_top1_cells": 11385
+    },
+    "C+G+R": {
+     "global_auc": 0.7128,
+     "within_protein_auc": 0.7405,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6774,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4509,
+     "n_top1_cells": 11385
+    },
+    "C+G+R+I": {
+     "global_auc": 0.7111,
+     "within_protein_auc": 0.7348,
+     "n_proteins": 454,
+     "within_compound_auc": 0.6669,
+     "n_compound_cells": 771,
+     "within_compound_top1": 0.4485,
+     "n_top1_cells": 11385
+    }
+   },
+   "ci95": {
+    "C": {
+     "wp": [
+      0.6611,
+      0.7091
+     ],
+     "wc": [
+      0.6388,
+      0.7304
+     ]
+    },
+    "C+G": {
+     "wp": [
+      0.6621,
+      0.7073
+     ],
+     "wc": [
+      0.6213,
+      0.7092
+     ]
+    },
+    "C+G+class": {
+     "wp": [
+      0.685,
+      0.7292
+     ],
+     "wc": [
+      0.6194,
+      0.7062
+     ]
+    },
+    "C+G+reactivity": {
+     "wp": [
+      0.7208,
+      0.7651
+     ],
+     "wc": [
+      0.6172,
+      0.7042
+     ]
+    },
+    "C+G+R": {
+     "wp": [
+      0.718,
+      0.7623
+     ],
+     "wc": [
+      0.6178,
+      0.7044
+     ]
+    },
+    "C+G+R+I": {
+     "wp": [
+      0.7106,
+      0.7557
+     ],
+     "wc": [
+      0.6145,
+      0.6976
+     ]
+    }
+   },
+   "delta_within_protein_auc_pp": {
+    "structure": {
+     "point_pp": -0.29,
+     "ci95_pp": [
+      -1.03,
+      0.52
+     ]
+    },
+    "warhead_block": {
+     "point_pp": 5.92,
+     "ci95_pp": [
+      4.19,
+      7.89
+     ]
+    },
+    "class_only": {
+     "point_pp": 2.51,
+     "ci95_pp": [
+      1.21,
+      3.82
+     ]
+    },
+    "reactivity_only": {
+     "point_pp": 6.09,
+     "ci95_pp": [
+      4.33,
+      7.97
+     ]
+    },
+    "interaction": {
+     "point_pp": -0.57,
+     "ci95_pp": [
+      -1.29,
+      -0.05
+     ]
+    }
+   },
+   "delta_within_compound_auc_pp": {
+    "structure": {
+     "point_pp": -1.71,
+     "ci95_pp": [
+      -3.12,
+      1.29
+     ]
+    },
+    "warhead_block": {
+     "point_pp": -0.52,
+     "ci95_pp": [
+      -0.98,
+      -0.08
+     ]
+    },
+    "class_only": {
+     "point_pp": -0.37,
+     "ci95_pp": [
+      -0.65,
+      -0.01
+     ]
+    },
+    "reactivity_only": {
+     "point_pp": -0.58,
+     "ci95_pp": [
+      -1.0,
+      -0.11
+     ]
+    },
+    "interaction": {
+     "point_pp": -1.05,
+     "ci95_pp": [
+      -2.39,
+      0.32
+     ]
+    }
+   }
+  }
+ },
+ "note": "ci_lower_magnitude_pp \u4e3a\u7ed3\u6784\u86cb\u767d\u5185\u589e\u91cf\u7f6e\u4fe1\u4e0b\u754c\u7684\u7edd\u5bf9\u503c\uff0c\u4f9b\u6b63\u6587/\u6821\u9a8c\u5f15\u7528"
+}

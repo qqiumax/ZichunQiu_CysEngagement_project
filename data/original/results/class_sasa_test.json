@@ -1,0 +1,58 @@
+{
+ "n_obs": 127241,
+ "n_proteins": 1076,
+ "reference_class": "michael_acceptor",
+ "sasa_main_reference": {
+  "OR": 1.4269,
+  "OR_lo": 1.1548,
+  "OR_hi": 1.763,
+  "p": 0.001
+ },
+ "per_class_sasa_slopes": {
+  "cls_aldehyde_x_sasa": {
+   "OR": 0.9989,
+   "OR_lo": 0.7245,
+   "OR_hi": 1.3773,
+   "p": 0.9948
+  },
+  "cls_disulfide_x_sasa": {
+   "OR": 0.9195,
+   "OR_lo": 0.7533,
+   "OR_hi": 1.1225,
+   "p": 0.4096
+  },
+  "cls_epoxide_like_x_sasa": {
+   "OR": 1.0452,
+   "OR_lo": 0.86,
+   "OR_hi": 1.2702,
+   "p": 0.6571
+  },
+  "cls_nitroaromatic_x_sasa": {
+   "OR": 0.9291,
+   "OR_lo": 0.6892,
+   "OR_hi": 1.2525,
+   "p": 0.6294
+  },
+  "cls_nitrosourea_x_sasa": {
+   "OR": 0.9322,
+   "OR_lo": 0.7052,
+   "OR_hi": 1.2321,
+   "p": 0.6216
+  },
+  "cls_none_x_sasa": {
+   "OR": 1.1008,
+   "OR_lo": 0.8513,
+   "OR_hi": 1.4234,
+   "p": 0.4639
+  },
+  "cls_unresolved_x_sasa": {
+   "OR": 0.616,
+   "OR_lo": 0.3404,
+   "OR_hi": 1.1148,
+   "p": 0.1094
+  }
+ },
+ "joint_wald_chi2": 5.271,
+ "joint_wald_p": 0.627,
+ "n_interaction_terms": 7
+}

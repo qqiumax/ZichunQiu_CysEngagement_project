@@ -1,0 +1,33 @@
+{
+ "_note": "数据层关键数字的唯一来源。生成脚本：05-analysis/00_build_derived.py、02_compute_cys_features.py、09_engagement_model.py",
+ "n_site_drug_observations": 338828,
+ "n_cysteine_sites": 18111,
+ "n_proteins_with_sites": 6953,
+ "n_compound_conditions": 54,
+ "engaged_rate_percent": 4.75,
+ "censored_rate_percent": 1.77,
+ "n_sites_with_structural_features": 20176,
+ "n_alphafold_models_used": 1092,
+ "pka_coverage_percent": 81.2,
+ "structural_coverage_percent": 37.6,
+ "n_observations_with_structure": 127241,
+ "n_proteins_with_structure": 1076,
+ "n_engaged_observations_with_structure": 8165,
+ "engaged_rate_structured_percent": 6.42,
+ "warhead_classes": {
+  "michael_acceptor": 41,
+  "disulfide": 9,
+  "epoxide_like": 6,
+  "nitroaromatic": 3,
+  "nitrosourea": 3,
+  "aldehyde": 2,
+  "none": 4,
+  "unresolved": 2
+ },
+ "n_pubchem_resolved": 68,
+ "n_compounds_total": 70,
+ "n_dft_fragments": 34,
+ "n_ranking_cells": 9329,
+ "n_ranking_cells_unique_top": 8646,
+ "n_reliable_ranking_cells": 818
+}

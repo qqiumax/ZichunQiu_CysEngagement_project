@@ -1,0 +1,550 @@
+% =====================================================================
+% Preprint -- cysteine–electrophile engagement reproducibility and detection limits
+% Plain author-voice manuscript aligned with the final InhA preprint.
+% Date: 26 December 2026. Main text includes post hoc exploratory analyses.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{newunicodechar}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\AtBeginEnvironment{thebibliography}{\raggedright}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setstretch{1.06}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+
+\title{\bfseries What is learnable from proteome-wide cysteine--electrophile engagement? A decomposition and detection-limit analysis}
+\author{Zichun Qiu\\
+Shanghai Starriver Bilingual School\\
+\small Correspondence. \href{mailto:maxqqqq@hotmail.com}{maxqqqq@hotmail.com}\\
+\small ORCID \href{https://orcid.org/0009-0006-9571-9641}{0009-0006-9571-9641}}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Covalent chemoproteomics measures how many electrophilic compounds engage thousands of cysteine sites. Site-level predictors are often built on the resulting maps, but most pool compounds with different warheads. It is therefore unclear whether the structural rule for engagement depends on the electrophile. We combined 338,828 site–compound measurements for 54 cysteine-reactive compounds with structural descriptors for 20,176 cysteine sites from 1,092 AlphaFold models. The 70 profiled compounds were assigned to six chemical classes plus two residual groups, and electrophilicity descriptors were computed for 34 reactive fragments. We scored the same out-of-fold predictions at three levels with AUC. Across proteins, measurement covariates alone reached 0.637. Adding all structural descriptors changed AUC by +0.05 percentage points (95\% CI $-0.38$ to $+0.51$). Within a protein the change was $-1.47$ points ($-3.02$ to $+0.04$), and within a compound it was +0.18 points ($-1.58$ to $+3.38$). The warhead block added 6.73 points within a protein (5.46 to 7.94). Compound-level reactivity alone added 6.57 points (5.34 to 7.82). Adding class dummies as well raised the point estimate only to 6.73. The same predictions scored by top-1 accuracy attributed +2.11 points to structure (1.18 to 2.96), whereas the AUC increment was +0.18. On a strict quality-filtered subset the structural increment became negative. We found no evidence for a site-by-electrophile interaction in three parameterisations, at the protein level, or between compounds of the same class. A positive control recovered a known odds ratio of 2.0 with power 1.00. The hard–soft interaction had an odds ratio of 0.996 (95\% CI 0.615 to 1.611) before attenuation correction and 0.248 to 3.94 after correction. Within these data, the available structural descriptors add no detectable AUC increment beyond measurement covariates at any level tested. Most of the warhead signal we could detect is a compound-level reactivity score. The data are compatible with a class-structured site effect up to about fourfold after correction for reliability. Two post hoc exploratory analyses did not change this conclusion. A seven-descriptor local composition block and static ENSEMBITS tokens lowered out-of-fold AUC, and no token-defined microenvironment class survived multiple-testing correction. Because only one AlphaFold frame per protein was available, conformational ensemble effects remain untested.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cysteine chemoproteomics; covalent ligandability; electrophile selectivity; detection limit; model calibration
+
+\section{Introduction}
+Covalent chemoproteomics is now a major route to the druggable proteome. Electrophilic compounds are profiled against nucleophilic residues in lysate or intact cells. The result is a proteome-wide map of cysteine ligandability and a source of covalent handles for drug discovery \citep{Tian_2025,Zanon_2025,Boatner_2023}. Every observation is a compound–site pair, and each compound brings its own electrophile. The data are two-dimensional by construction.
+Two literatures have grown around these maps. One builds site-level predictors that rank cysteines by their chance of engagement from structure or sequence \citep{Liu_2024,Bonus_2025,Dayhoff_2025}. Some methods rank residues directly by predicted reactivity \citep{Xue_2025}. The other literature asks which cysteines are observed at all. There the main determinants are protein abundance and the liquid-chromatography behaviour of the tryptic peptide. Cysteine structural descriptors contribute comparatively little \citep{Riziotis_2026}. Warhead chemistry also shapes the sampling bias \citep{White_2023}, and binding proximity activates different electrophiles to different degrees \citep{Frankovich_2025}.
+The predictor literature rests on an assumption that has not been tested at proteome scale, as far as we know. The assumption is that the structural rule linking a cysteine to its engagement depends on the electrophile. If it does, warhead choice and site selection must be optimised together, and a predictor trained on one series should not transfer to another. If it does not, the two problems can be separated and many joint models become unnecessary.
+The two possibilities make different predictions about ranking inside one protein. A compound-level factor raises or lowers all sites of that protein together, so it cannot reorder them. A site-selective factor can. The useful test is not whether warhead identity predicts engagement. It clearly does. The useful test is whether the warhead changes which sites of the same protein are engaged.
+Two further choices decide what such a test can conclude, and neither is usually stated. One is the level of analysis. Across proteins, protein-level detectability can dominate the score. Within a protein, abundance is removed but compounds are still mixed. Within a compound, the model ranks sites under one fixed electrophile. That is the level at which site selection is defined. The other choice is the metric. Ranking metrics weight the same predictions differently. A metric that rewards picking one top site can show a gain even when the overall ordering has not improved.
+We therefore scored the same out-of-fold predictions at all three levels with one metric. We repeated the exercise with a second metric to measure how much the conclusion depends on that choice. We then separated the warhead block into class and reactivity, and bounded the site-by-electrophile interaction under two clustering schemes.
+\section{Related work}
+\subsection{Mapping the reactive cysteinome}
+Quantitative reactivity profiling showed that cysteines differ by orders of magnitude in intrinsic nucleophilicity. This variation, not a consensus sequence, identifies functional sites \citep{Weerapana_2010}. Fragment-based covalent ligand discovery then showed that electrophilic fragments can engage proteins without known ligands in native systems \citep{Backus_2016}. Electrophile-fragment screening made the approach practical for rapid probe discovery \citep{Resnick_2019,Lu_2021}. Throughput has since grown by more than an order of magnitude. Streamlined cell-based screening profiles thousands of reactive cysteines per compound \citep{Kuljanin_2021}, and improved sample preparation and separation push coverage further \citep{Yan_2021}. The resulting maps now include multi-compound resources. Examples are a pan-cancer atlas across 416 cell lines \citep{Takahashi_2024}, a comparison of 56 electrophilic probes across nine residue types \citep{Zanon_2025}, and 70 drugs of diverse cysteine-reactive chemotypes profiled against more than 24,000 cysteines \citep{Tian_2025}. Aggregated databases hold tens of thousands of quantified cysteine sites \citep{Boatner_2023}. The field is reviewed in \citep{Boike_2022}.
+These resources share one property. Each measurement is a compound–site pair, and different compounds bring different electrophiles. An analysis that collapses the compound axis into one label discards half of what was measured.
+\subsection{What limits observation}
+Coverage is far from complete. A typical experiment observes 5–18\% of the roughly 250,000 cysteines encoded by the human proteome. A systematic decomposition of detectability attributed most of the variation to protein abundance and to the liquid-chromatography behaviour of the tryptic peptide, not to cysteine chemistry \citep{Riziotis_2026}. The probe also biases sampling because warhead chemistry changes which cysteines are recovered \citep{White_2023}. An absent site was not shown to be unreactive. A site that is present may owe its detection to its peptide rather than its chemistry. Any claim about how a protein chooses among its cysteines must therefore account for the observation process or show that the finding survives it.
+\subsection{Predicting which cysteine is engaged}
+Site-level predictors work from structure \citep{Liu_2024,Bonus_2025} or from sequence through protein language models \citep{Dayhoff_2025}. A related line ranks covalent-binding residues by predicted reactivity to support compound design \citep{Xue_2025}. Empirical analyses of the same task stress how much signal comes from accessibility and local environment \citep{Boatner_2025}. These models differ in features and architecture, but they share one design choice. The label is “modified by some compound”, so electrophile identity enters the label rather than the model. They cannot tell us whether the structural rule they learn depends on the electrophile. Among the predictors we surveyed, none tests that condition.
+\subsection{The chemistry of the electrophile}
+The chemistry side is less tidy than a single score would suggest. Thiol reactivity depends on thiolate fraction and on transition-state stabilisation. The acidity of the critical cysteine is concurrent rather than causal \citep{Ferrer_Sueta_2011}. Cysteine and lysine ionisation states in kinases differ from standard assumptions in ways that change predicted reactivity \citep{Liu_2019}. Electrophile reactivity can be predicted from the electrophilicity index within a defined scope \citep{Hermann_2020} or from quantum descriptors that include the intermediate \citep{Liu_2023}. Several lines of evidence suggest that the two axes can be separated. Warheads changed covalent reactivity but not noncovalent binding in a matched KRas G12C series \citep{Peczka_2024}. Potency normalised by intrinsic reactivity exposed a positioning term \citep{Horning_2026}, and quantitative irreversible tethering separated intrinsic reactivity from effective molarity \citep{Craven_2020}. Other evidence points the other way. Electrophiles can be activated differentially by binding proximity \citep{Frankovich_2025}, protein electric fields can accelerate covalent inhibition by affecting the reacting bond \citep{Ji_2022}, and residue-type selectivity can depend strongly on the electrophile, as shown for lysine \citep{Hacker_2017}.
+The two pictures are not mutually exclusive. In a designed high-affinity ligand, proximity can dominate and the interaction can matter. In an untargeted lysate competition experiment at micromolar compound concentration, intrinsic reactivity and exposure should dominate instead, and an additive model should suffice. Which regime these proteome-wide maps occupy has not been established, as far as we know.
+\subsection{Structures, descriptors and their evaluation}
+Proteome-scale structural descriptors are now cheap. AlphaFold provides models for most of the human proteome \citep{Jumper_2021}. Language models extend coverage to sequences without homologues \citep{Lin_2022}, and solvent accessibility can be computed for thousands of structures with open tools \citep{Mitternacht_2016}. Empirical ionisation constants remain the weakest link. PROPKA reports root-mean-square deviations near one unit for titratable Asp, Glu, Tyr, Lys and His residues \citep{Olsson_2011}. Dedicated machine-learned predictors reach comparable accuracy and still report persistent difficulty \citep{Shen_2025}. Independent benchmarks on cysteine datasets report mean absolute errors of about 2.3 units for the best methods. A 2 to 3 unit error is therefore realistic for this residue. That corresponds to a 100 to 1000-fold error in thiolate fraction, which is exactly the quantity that hard–soft matching arguments depend on.
+Evaluation practice adds to these uncertainties. Comparing correlated AUCs requires paired tests that account for the correlation \citep{DeLong_1988}. Structure-based ligand models have also been shown to rely largely on memorised training data when tested on genuinely new complexes \citep{Skrinjar_2026}. Both observations argue for comparing site-level claims with measurement baselines, not only with each other.
+\subsection{The gap}
+The literature gives us large two-dimensional datasets that encode both site and electrophile. It documents the dominance of detectability over chemistry. It contains site-level predictors with electrophile-agnostic labels. It also contains a chemistry literature that supports additive and multiplicative pictures in different regimes. What is missing is a proteome-scale test of whether the electrophile changes the site-level rule while detectability is controlled. The test should be reported at the level where site selection is defined and should make metric dependence explicit. That is the test we report here.
+% =====================================================================
+% Manuscript Methods -- Cysteine electrophile engagement (covalent-cys-selectivity)
+% =====================================================================
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data sources and scope}
+\label{sec:data}
+
+Site-level cysteine engagement was taken from the supplementary data of
+Tian et al.~\citep{Tian_2025} (Nature Communications; open access, PMCID
+12106687). The supplementary archive (165~MB) was retrieved through the
+Europe PMC REST endpoint
+\path{PMC12106687/supplementaryFiles}; the article's own publisher links
+are behind a paywall for scripted access. Five workbooks were used
+(MOESM3, MOESM4, MOESM5, MOESM6, MOESM9).
+
+The primary matrix (MOESM3, sheet \texttt{DPCC matrix}) contains
+$18{,}112$ data rows corresponding to $18{,}111$ cysteine sites measured
+under $54$ compound conditions in HEK293T lysate at 5~$\mu$M compound
+against a fixed 100~$\mu$M iodoacetamide probe. Values are competition
+ratio $H/L$: a site is scored as engaged at ratio $\geq 4$, following the
+source definition. Of $338{,}828$ non-missing cells, $4.75\%$ are engaged
+and $1.77\%$ sit at the censoring ceiling of $20$. Entries reported as
+\texttt{NA} denote unquantified observations and were never imputed.
+A second matrix (sheet \texttt{TCI matrix}; $12{,}283$ sites $\times$ 16
+conditions) and an in-cellulo dataset (MOESM5; five compounds, up to six
+replicates) were used only for external comparison and reliability
+estimation, and were never pooled with the lysate matrix, because
+live-cell and lysate chemoproteomics differ systematically in cellular
+accessibility, protein abundance and protein relocalisation.
+
+Compound codes were mapped to names by parsing the legend rows of the
+MOESM3 description sheet (70 codes). Two entries could not be resolved and
+were retained as such: code \texttt{1a}, whose source spelling
+(``Deferidone'') has no PubChem record, and code \texttt{11e}, which is
+corrupted in the source table. The \texttt{11x} codes belong to the TCI
+matrix only, so the corruption does not affect the 54-condition matrix
+used here.
+
+\subsection{Compound structures and warhead classification}
+\label{sec:warheads}
+
+Structures were retrieved from PubChem PUG-REST by compound name
+(\path{/compound/name/{name}/property/ConnectivitySMILES,SMILES/JSON}),
+resolving 68 of 70; names containing an alias were split and the
+systematic name queried. Each structure was matched with RDKit against the
+119 warhead SMARTS patterns distributed with CovPDB~2.0~\citep{Feng_2026},
+plus two added patterns (nitrosourea \texttt{[NX3][CX3](=O)[NX3][NX2]=O};
+1,2-dithiole-3-thione), of which one failed to parse, giving 120 usable
+patterns.
+
+Matches were collapsed to mechanism classes by a fixed priority:
+nitrosourea $>$ nitroaromatic $>$ isothiocyanate $>$ disulfide $>$
+Michael acceptor $>$ halo-carbonyl $>$ epoxide-like $>$ aldehyde $>$
+boronic acid $>$ sulfonyl halide $>$ diazo. Generic substructures that
+match almost any drug (alkene, ketone, amide, ester, alcohol, carboxylic
+acid, purine, furan, aryl halide) were explicitly excluded as
+non-diagnostic. The resulting assignment was: 41 Michael acceptors, 9 disulfide/thiol-exchange
+compounds, 6 epoxide-like, 3 nitroaromatics, 3 nitrosoureas and 2 aldehydes,
+which are the six chemical classes; in addition 4 compounds had no identifiable
+electrophile and 2 remained unresolved. Models use eight groups, with Michael
+acceptors as the reference, so the joint interaction test has seven degrees of
+freedom.
+
+\subsection{Structural descriptors}
+\label{sec:features}
+
+Of the 2{,}210 proteins appearing in at least one usable ranking cell, the
+1{,}500 with the most ranking cells were submitted for AlphaFold model retrieval. Because the current release
+serves version 6 models, the URL pattern
+\path{AF-{accession}-F1-model_v6.pdb} was tried first, falling back
+to the AlphaFold prediction API for entries not served under that
+pattern. Models were obtained for 1{,}092 of those 1{,}500 proteins, that is 73\% of the
+attempts; entries absent
+from the database or failing download were recorded in a download log and
+left without structural descriptors rather than imputed.
+
+For each cysteine in each model we computed: absolute solvent-accessible
+surface area (SASA) with freesasa; relative SASA against a fixed
+140~\AA$^2$ reference; pLDDT from the B-factor column; distance from the
+C$\alpha$ to the protein centroid; the number of C$\alpha$ atoms within
+8~\AA{} as a local-density proxy; relative sequence position; and the
+side-chain pKa from PROPKA~3.5.1, run as a subprocess per structure with
+results cached to allow resumption. Residues are keyed by chain and
+residue number, with the string form used by freesasa's residue-area
+dictionary.
+
+This yielded descriptors for 20{,}176 cysteine sites across 1{,}092
+proteins, with 100\% SASA and 81.2\% pKa coverage. Where pKa was
+unavailable, a median-imputed value was used together with an explicit
+missingness indicator, so that non-titratable cysteines are represented as
+such rather than dropped. Restricting the engagement matrix to
+observations with structural coverage gives 127{,}241 observations across
+1{,}076 proteins, of which 8{,}165 are engaged (6.42\%).
+
+Two conventions were fixed in advance: isoforms were not re-mapped, so a
+residue number refers to the UniProt canonical sequence as used by the
+source matrix; and a structural descriptor was never propagated from a
+homologue.
+
+\subsection{Quantum-chemical descriptors}
+\label{sec:dft}
+
+For the 41 Michael acceptors, the electrophilic core was extracted with the
+SMARTS pattern \url{[C]=[C]-[CX3](=[O])[*]}. Bonds crossing the boundary
+between matched and unmatched atoms were cleaved and capped with hydrogen;
+the resulting fragment was sanitised, embedded in three dimensions with
+ETKDGv3 (seed 20261121), and optimised with MMFF94 for up to 500
+iterations. Seven of the 41 fragments could not be prepared (five valence
+exceptions, one kekulisation failure, one pattern miss) and were excluded
+from this layer only.
+
+HOMO and LUMO energies were computed with pyscf 2.15.1 at the
+B3LYP/6-31G* level using restricted Kohn--Sham; unconverged SCF runs were
+discarded. The electrophilicity index was defined as
+$\omega = \mu^{2}/2\eta$ with $\mu=(\varepsilon_{\mathrm{LUMO}}+
+\varepsilon_{\mathrm{HOMO}})/2$ and
+$\eta=(\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}})/2$; 34
+fragments converged, with $\omega$ spanning 0.090--0.124. Because this
+spread is narrow, $\omega$ was centred and expressed per 0.01 unit in all
+models.
+
+\subsection{Decomposition models}
+\label{sec:models}
+
+The outcome was the binary engagement indicator at the site--compound
+level. Four nested logistic models were fitted, all with standardised
+features, class-balanced weights ($C=0.5$, L2, lbfgs, 2{,}000
+iterations): (C) measurement covariates only --- log total spectral count
+for the observation, log summed spectral count for the protein, number of
+quantified cysteines in the protein, and the missing-pKa indicator; (C+G)
+adding all structural descriptors; (C+G+R) adding warhead class dummies and
+compound-level global reactivity; (C+G+R+I) adding all geometry $\times$
+warhead interaction terms.
+
+Compound-level reactivity (mean log ratio of that compound across all
+proteins) was recomputed within each training fold only, so that no
+information from held-out proteins enters the feature. Validation used
+five-fold cross-validation grouped by UniProt accession, ensuring that no
+protein contributes to both training and test. AUC and AUPRC were computed
+on out-of-fold predictions, and 95\% confidence intervals by cluster
+bootstrap over proteins (300 resamples of the out-of-fold prediction
+matrix). Reported increments between nested models are differences of
+out-of-fold AUC in percentage points.
+
+\subsection{Interaction tests}
+\label{sec:interaction}
+
+Three independent parameterisations were used, each with protein-clustered
+robust (sandwich) covariance estimated from a generalised linear model
+with a binomial link.
+
+First, the accessibility rule was allowed to vary by warhead class, with the two residual
+groups (no identifiable electrophile, and unresolved) excluded because neither is a
+warhead mechanism: SASA,
+thiolate fraction, class dummies and class $\times$ SASA terms were entered
+with Michael acceptors as the reference category, and the seven
+class-specific slopes were tested jointly by a Wald test. A reference
+category is required because the class-specific SASA terms sum identically
+to the global SASA term, which would otherwise make the design collinear;
+an earlier all-classes specification produced standard errors of order
+$10^{6}$ for this reason and was discarded.
+
+Second, hard--soft matching was tested with the thiolate fraction predicted
+from pKa by the Henderson--Hasselbalch relation
+$f = 1/(1+10^{\mathrm{pKa}-7.4})$, interacted with an indicator for soft
+electrophiles (Michael acceptors and nitroaromatics).
+
+Third, for Michael acceptors only, class dummies were replaced by the
+continuous electrophilicity index, and $\omega \times$ SASA and
+$\omega \times$ thiolate terms were tested jointly.
+
+\subsection{Protein-level preference}
+\label{sec:protein}
+
+Engagement was aggregated to protein $\times$ compound as the fraction of
+quantified cysteines that were engaged, retaining cells with at least three
+quantified cysteines. Fractions were standardised across proteins within
+each compound to remove compound-level reactivity, aggregated by mechanism
+class, and centred within each protein across classes. The test statistic
+is the between-class sum of squares per protein; its null distribution was
+generated by permuting class labels among each protein's compounds (200
+permutations). Proteins were tested individually with a maximum absolute
+centred class mean, with Benjamini--Hochberg control across proteins; the
+per-protein permutation $p$-value cannot fall below
+$1/(n_{\mathrm{perm}}+1)$ and per-protein results are therefore reported as
+exploratory only.
+
+\subsection{Mechanism-class concordance}
+\label{sec:concordance}
+
+For every pair of compounds sharing at least 20 quantified sites, the
+Spearman correlation between their site-level engagement profiles was
+computed after per-compound standardisation. Pairs were stratified as
+same-class or different-class, and the difference in mean correlation was
+tested against a null in which class labels were permuted across compounds
+(200 permutations).
+
+\subsection{Metric calibration by injection}
+\label{sec:injection}
+
+To determine what size of interaction the AUC-difference metric could
+resolve, synthetic interactions were injected by flipping engagement labels
+at soft-warhead/high-thiolate sites with probability $\alpha \in
+\{0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30\}$, independently in the training
+and test partitions of a single protein-grouped 75/25 split. Both models
+were refitted on the injected training labels and evaluated on the injected
+test labels, so that the injected effect is present on both sides; an
+earlier version that injected into the test partition only left
+$\Delta$AUC at zero by construction and was discarded. Each strength was
+repeated three times.
+
+\subsection{Reliability and detection limits}
+\label{sec:reliability}
+
+Within-compound rank reliability was estimated from the in-cellulo dataset
+as the mean pairwise Kendall $\tau$ between replicates within each
+(protein, compound) cell, requiring at least three sites and two
+replicates; the median over 818 proteins was 0.348. This value is a ceiling
+on any reproducible signal and was used to correct the interaction
+coefficient for classical attenuation, scaling the coefficient and its
+confidence limits by $1/\rho$. The same ceiling was used to express sample
+size requirements: the confidence-interval half-width scales as
+$n^{-1/2}$, so reaching a target width at the observed effect size implies
+a specific number of observations.
+
+\subsection{Robustness to strict quality filtering}
+\label{sec:filter}
+
+The distance-to-ideal-peptide filter of Riziotis et
+al.~\citep{Riziotis_2026} was reimplemented. Three quality metrics were
+computed per observation --- log total spectral count (intensity proxy),
+the number of replicates relative to the maximum for that compound (data
+completeness proxy), and the coefficient of variation --- normalised to
+[0,1], and the Euclidean distance to the ideal point (maximum intensity,
+maximum completeness, minimum CV) was taken. A two-component Gaussian
+mixture was fitted to the distance distribution and the threshold was set
+at the crossing between the two component means. Restricting the search to
+the interval between component means is essential: an unconstrained search
+finds a spurious crossing in the far tail where both densities vanish. The
+resulting cutoff (1.155) retained 48{,}544 observations (38.2\%), and the
+full decomposition was repeated on this subset.
+
+\subsection{Software and reproducibility}
+\label{sec:software}
+
+Analyses used Python 3.12.10 with numpy 2.5.4, pandas 3.1.0, scipy 1.18.1,
+scikit-learn 1.9.1, statsmodels 0.15.0, LightGBM 4.7.0, RDKit 2026.09.1,
+Biopython 1.88, freesasa, PROPKA 3.5.1, pyscf 2.15.1, openpyxl and
+matplotlib 3.11.2. Maximum-likelihood and generalised linear models were
+fitted in statsmodels; tree models used for exploratory checks were fitted
+in LightGBM. Every random operation is seeded with 20261121, and each
+script prints its seed. Scripts are numbered by pipeline stage
+(\texttt{00\_build\_derived} through \texttt{20\_make\_latex}) and
+regenerate every table and figure from the public source data.
+
+\subsection{Data and code availability}
+\label{sec:availability}
+
+All source data are public: Tian et al.\ supplementary tables (Europe PMC,
+PMCID 12106687), CovPDB~2.0 (\url{https://www.pharmbioinf.uni-freiburg.de/covpdb}),
+AlphaFold DB, and PubChem. Derived artefacts generated here --- structural
+descriptors for 20{,}176 cysteine sites, the warhead classification of 70
+compounds for 120 reaction patterns, DFT descriptors for 34 electrophilic
+fragments, and all model outputs including out-of-fold predictions --- are
+provided with the manuscript together with the analysis scripts.
+
+\section{Results}
+\subsection{Most measurements are non-engaged, but the data support site-level analysis}
+The engagement matrix contains 338,828 quantified site–compound observations across 18,111 cysteine sites and 54 compound conditions (Fig. 1). Its ratio distribution is strongly right-skewed. Only 4.75\% of observations meet the engagement threshold of ratio $\geq$ 4, and 1.77\% sit at the 20-fold censoring ceiling. We obtained structural descriptors for 20,176 cysteine sites across 1,092 proteins. SASA was complete, and PROPKA3 pKa coverage was 81.2\%. Restricting the matrix to these sites left 127,241 observations across 1,076 proteins, of which 8,165 were engaged. The 70 profiled compounds fell into six chemical classes. There were 41 Michael acceptors, 9 disulfide or thiol-exchange compounds, 6 epoxide-like compounds, 3 nitroaromatics, 3 nitrosoureas and 2 aldehydes. Another 4 compounds had no identifiable electrophile, and 2 remained unresolved.
+\subsection{Measurement covariates carry the global signal}
+We first compared four nested models on all observations together (Table 1, Fig. 2). The model with measurement covariates only reached an out-of-fold AUC of 0.637 (95\% CI 0.619–0.653). Those covariates were per-observation spectral count, protein-level spectral count, number of quantified cysteines and a missing-pKa indicator. Adding all structural descriptors changed AUC by +0.05 percentage points ($-0.38$ to $+0.51$). At this sample size that is no detectable increment. Adding warhead class and compound-level reactivity raised AUC to 0.660, an increment of +2.23 points (1.82 to 2.63). Adding geometry $\times$ warhead interaction terms reduced AUC slightly, by 0.09 points (0.17 to 0.01-point decrease). That small loss is consistent with the cost of twelve extra parameters. It is not evidence for an interaction.
+\subsection{The same predictions give different answers at three levels and with two metrics}
+We then scored the same out-of-fold predictions at the two finer levels with AUC (Tables 2 and 3). Within a protein, the measurement-only model reached 0.5545 (0.5459–0.564). Adding structure changed this by $-1.47$ points ($-3.02$ to $+0.04$). Within a compound, the measurement-only model reached 0.5389, and adding structure changed this by +0.18 points ($-1.58$ to $+3.38$). Neither interval excludes zero, and both point estimates are close to zero relative to their uncertainty. The warhead block added 6.73 points within a protein (5.46 to 7.94). Within a compound it added 0.04 points. That last small value is a structural consequence of the design. All sites ranked within one compound share its electrophile, so compound-level features cannot reorder them.
+Re-scoring the identical predictions with top-1 accuracy changed the picture for structure. At the compound level, top-1 accuracy rose from 0.2964 to 0.3175 when structural descriptors were added. That increment was 2.11 points (1.18 to 2.96), and its interval excluded zero. The same pair of models differed by only 0.18 points on compound-level AUC, with an interval spanning zero. Both results come from one set of predictions. Only the reward changes.
+This top-1 advantage was not robust to data quality. We repeated the comparison on the strict distance-to-ideal-peptide subset. There, measurement-only discrimination rose to 0.6997, as expected for cleaner data. Adding structure lowered it to 0.6826, a change of $-1.71$ points. Top-1 accuracy also fell, from 0.4683 to 0.4513. We did not compute intervals for this smaller subset, so we treat it as a sensitivity check rather than independent confirmation.
+\textbf{Table 2.} Discrimination at three analysis levels, scored with AUC, plus a second metric at the compound level. Values are out-of-fold estimates with 95\% protein-clustered bootstrap intervals.
+\subsection{Most of the warhead gain tracks compound-level reactivity}
+Splitting the warhead block separated two things that the composite model mixes (Table 4). Compound-level reactivity alone raised within-protein AUC by 6.57 points (5.34 to 7.82). Class dummies alone raised it by 2.95 points (2.16 to 3.64). Entered together they gave 6.73 points (5.46 to 7.94). Thus class adds about 0.16 points to the point estimate once reactivity is already in the model. Neither component changed within-compound discrimination. That is expected because both are constant across the sites of one compound.
+Within these models, the part of the warhead block that improves ranking is mostly a compound-level score related to reactivity. A discrete mechanism label adds little beyond that score. This is a predictive statement about these data. It does not establish a chemical mechanism.
+\textbf{Table 3.} Separation of the warhead block into class and compound-level reactivity, scored as within-protein AUC increments.
+\subsection{We find no detectable modification of the structural rule by the electrophile}
+We tested the site-by-electrophile interaction in three ways with protein-clustered robust standard errors (Fig. 3a). Each test targets a different form the interaction could take. None gave evidence that the warhead changes the site-level structural rule.
+We first allowed the SASA slope to differ by warhead class. We excluded the two residual groups because neither is a warhead mechanism. The “none” group contains compounds without an identifiable electrophile. The “unresolved” group contains two compounds with corrupted source codes. With Michael acceptors as the reference, the six class-specific terms were consistent with a shared slope. Their odds ratios ranged from 0.92 to 1.10. Under compound-level clustering the joint test gave F(6, 53) = 0.67 and p = 0.67. Compound-level clustering is the appropriate unit here because class is a compound-level variable. Protein-level clustering gave p = 0.89. Excluding the “none” group as well gave p = 0.852 and p = 0.916. Including both residual groups inflated the statistic to F(7, 53) = 46.85 (p < 0.001). The whole increase came from the two-compound “unresolved” group, whose coefficient cannot be interpreted. We report that comparison to show how easily a class-level test can be driven by a degenerate category.
+A direct hard–soft matching test interacted thiolate fraction predicted from pKa with an indicator for soft electrophiles. The odds ratio was 0.996 (95\% CI 0.615–1.611, p = 0.99). That bound is compatible with no matching preference, and it argues against a preference stronger than roughly 1.6-fold on the uncorrected scale. It is not a tight bound. The pKa input carries a 2 to 3 unit error, and the thiolate fraction depends steeply on pKa. We therefore treat this test as weak rather than decisive.
+We then replaced class bins with the continuous electrophilicity index for the 34 Michael acceptors with converged descriptors. The joint interaction with SASA and thiolate fraction was not significant ($\chi^{2}$ = 3.10, p = 0.21). There was no main effect of $\omega$ itself either, with an odds ratio of 0.992 per 0.01 unit. The observed $\omega$ range was only 0.090 to 0.124, so this test has limited dynamic range.
+A parametric positive control showed what these tests can detect. We injected a known class-specific slope and refitted the model. The recovered odds ratio was 1.40 for a true value of 1.5, with power 0.58. It was 2.03 for a true value of 2.0 and 3.19 for a true value of 3.0, both with power 1.00. The minimum detectable odds ratio at 80\% power was therefore about 1.7. The effects we observed were well below that threshold. This control establishes sensitivity to moderate or large slope differences, not to effects near 1.1.
+\subsection{No evidence for a warhead-class preference at the protein level}
+Site-level measurements are noisy, so we asked the same question at a coarser level. Within a protein, is the fraction of engaged cysteines higher under some warhead classes than others, beyond each compound's global reactivity (Fig. 3b)? Across 1,575 evaluable proteins the observed between-class sum of squares was 4.395. The permutation null mean was 4.368, and its 95th percentile was 4.494. The global permutation p was 0.39. No individual protein survived Benjamini–Hochberg correction. At an uncorrected 5\% threshold about 79 proteins would be expected by chance, so the per-protein results are exploratory only. The conclusion rests on the global test. This analysis uses a different observation set from the decomposition because it needs only quantified cysteines, not structural coverage.
+\subsection{Compounds in the same mechanism class show no extra site concordance}
+We next asked a weaker form of the same hypothesis. Compounds sharing a warhead class might engage a shared family of sites even where geometry does not capture it (Fig. 4). Across 1,431 compound pairs sharing at least 20 quantified sites, same-class pairs averaged $\rho$ = 0.228. Different-class pairs averaged $\rho$ = 0.221. The difference was 0.0075, with permutation p = 0.21. Both values are clearly positive. About a fifth of the site-level engagement profile is shared across compounds in general. We found no evidence that mechanism class adds to that shared component. A model trained on all other classes and tested on a held-out class reached within-protein AUCs of 0.506 to 0.624. None exceeded the measurement-only baseline of 0.5545. Structural rules learned on one chemotype therefore did not transfer usefully to another in this test.
+\subsection{The prespecified global AUC threshold was out of reach in the injection test}
+The original analysis plan used a within-compound top-1 difference between models with and without interaction terms. Before interpreting that null value, we calibrated the global AUC metric by injecting synthetic interactions. The injections were made in both training and test folds, so the effect was present on both sides. At the strongest injection, the engaged rate at soft-warhead and high-thiolate sites rose from 6.4\% to 34.8\%. That is far outside the range seen in these data. Yet the global AUC difference reached only 0.82 percentage points, where the curve saturated. The prespecified threshold of 1.0 percentage point was therefore unreachable for the global metric under any interaction this design could represent. A null global AUC difference is not evidence that no interaction exists.
+The coefficient tests do not share that ceiling. Their positive control recovered a moderate interaction with adequate power. They do, however, face attenuation from measurement noise and limited precision. We quantify both next.
+\subsection{Measurement reliability leaves wide bounds on the interaction}
+We estimated within-compound rank reliability from the six-replicate in-cellulo data. For each protein and compound cell with at least three sites and two replicates, we computed the concordance of site rankings between replicates. The median Kendall $\tau$ over 818 proteins was 0.348. This value sets a ceiling on how much reproducible site-level signal the measurement can carry. A classical attenuation correction scales the interaction coefficient and its limits by the inverse of this reliability. After correction, the 95\% interval for the hard–soft odds ratio widened from 0.615–1.611 to 0.248–3.94.
+Two sample-size targets follow from these numbers, and they differ by an order of magnitude. Halving the uncorrected interval would require 4.0 times the present observations, about 509,000. Reaching a corrected interval of odds ratio 0.8 to 1.25 would require an uncorrected half-width of 0.078 instead of the present 0.482. That is 38.4 times the present sample, or about 4.9 million observations (Fig. 6). The class-level quantity is a compound-level variable, so the number of compounds is also binding. The same scaling implies roughly four times as many well-populated compounds as the 54 available here. These figures are extrapolations from the observed interval and the attenuation model. They are planning estimates, not guarantees.
+The bound this dataset supports is therefore about a factor of 1.6 on the uncorrected scale and about a factor of 4 after attenuation correction. The corrected number is the one that matters for a claim about class-structured site selectivity.
+\subsection{Strict quality filtering weakens the case for structure}
+We repeated the decomposition after applying the distance-to-ideal-peptide filter of Riziotis et al. \citep{Riziotis_2026}. The filter retained 48,544 observations (38.2\%) and lowered the engaged rate to 3.08\%. On this stricter subset the measurement-only model rose to AUC 0.695. Structural descriptors again added nothing at the global level ($-0.56$ points). The warhead increment was essentially unchanged at +2.30 points, and the interaction estimate remained close to zero at $-0.16$ points. We did not compute intervals for these increments because the subset is smaller. They serve as a sensitivity check, not independent confirmation. Still, the stricter subset was less favourable to structure at every level measured in Section 4.3.
+\subsection{Exploratory post hoc tests of local microenvironment and learned geometry}
+The primary tests were fixed before analysis. After they were complete, we asked whether a richer local microenvironment could reveal a structural signal that our original panel missed. These extensions are post hoc and exploratory. They do not replace the primary hypotheses and none of them entered the submission's confirmatory conclusions.
+We first added a coarse microenvironment block M. For each cysteine we described an 8~\AA{} C$\alpha$ shell by seven residue-composition summaries: fractions positive and negative, net charge per residue, aromatic fraction, polar fraction, mean Kyte--Doolittle hydropathy and the combined Gly/Pro fraction. Cover was complete for all 20,176 sites. We refitted the same protein-grouped logistic models with the same rows. M did not improve discrimination. Relative to C, adding M changed global AUC from 0.63724 to 0.63541, a difference of $-0.183$ percentage points with a 95\% protein-cluster bootstrap interval of $-0.431$ to $+0.083$. Added to the original structural block G, M changed AUC from 0.63770 to 0.63614, a difference of $-0.155$ points ($-0.424$ to $+0.116$). Within a protein, adding M to C lowered AUC from 0.55448 to 0.52972, a change of $-2.476$ points ($-3.576$ to $-1.497$). This block therefore fails as an incremental descriptor. It tests local residue composition, not every possible microenvironment property.
+We then tested whether a learned protein tokenizer supplied local geometry that our hand-written descriptors did not. We applied the reported ENSEMBITS checkpoint, bioemu\_cath\_misato\_lam10, exactly as released \citep{ENSEMBITS_2026}. Each frozen AlphaFold model entered as one static frame with backbone N, CA and C coordinates. This is not a conformational ensemble analysis. Tokenizer inference produced no missing values. All 20,176 cysteine sites mapped one-to-one to a level-0 token. Across these sites 1,504 distinct primary tokens appeared, and 160 occurred only once. This is a very fine partition of a single structure per protein. It also means that a hard nearest-code label can split geometrically similar local environments at a quantization boundary.
+As a global prediction check, T was a one-hot block for the 32 most frequent L0 tokens, with rarer tokens pooled as the reference. Those 32 codes covered 5,350 sites (26.5\%). T lowered AUC. C+T reached 0.62634 compared with 0.63724 for C, a difference of $-1.090$ points ($-1.927$ to $-0.305$). C+G+T reached 0.62592 compared with 0.63770 for C+G, a difference of $-1.178$ points ($-1.876$ to $-0.513$). Within-protein AUC also fell from 0.55448 to 0.54105, a change of $-1.343$ points ($-2.262$ to $-0.442$). The static token block therefore adds noise rather than incremental discrimination under this evaluation.
+The author's main question for this extension was not global prediction but which token-defined microenvironments were related to engagement. We examined class-level associations. A class was eligible if it contained at least 50 frozen cysteine sites and occurred in at least 10 proteins, both feature-only rules fixed before outcomes were inspected. Fifty-one of 1,504 tokens met these criteria and covered 6,409 sites. We fitted an unweighted binomial model with the four measurement covariates plus class indicators, with protein-cluster robust intervals and Benjamini--Hochberg correction across estimable classes. Two eligible classes had no engaged rows and no finite logistic odds ratio. Token 1229 had only two observed rows and token 833 had 54. Their boundary Wald statistics are numerical artifacts and were excluded from inference. Among the remaining 49 classes, none survived correction at 5\%. Three had nominal negative associations (Table~\ref{tab:ensembits_classes}). Their token numbers are arbitrary. Measured features describe them better. All three were very buried, had high pLDDT and sat in a dense local shell. Overall row-level engagement was 6.42\%, whereas observed engagement within these three classes was 1.57\%, 1.94\% and 2.21\%. When the original structural block G was added to the adjustment set, their odds ratios remained below one but still only nominal (0.328, p = 0.0064; 0.447, p = 0.0077; 0.370, p = 0.0153). Their false-discovery q values were 0.188, 0.188 and 0.250.
+The opposite direction was less convincing. Token 2035 had a raw engaged rate of 11.21\% and adjusted OR 1.54 (95\% CI 0.967 to 2.453, q = 0.590). Token 399 had raw 18.12\%, but only 68 sites in 11 proteins and an odds ratio of 2.51 (0.335 to 18.88, q = 0.868). Token 74 was the most frequent class, with 749 sites in 318 proteins. Its raw engaged rate was 7.92\% and adjusted OR 1.12 (0.856 to 1.467, q = 0.868). None of these is evidence for a high-engagement family.
+We next asked whether local environments that ENSEMBITS places close together show a shared association that isolated codes miss. Raw L0 codebook vectors have a large common offset, with pairwise cosine similarity above 0.85. We therefore centred the 1,504 observed vectors and used Euclidean k-means without any engagement labels. Silhouette selected K=2 over 2 through 12, with K=3 and K=4 as sensitivity checks. Tokens 1119 and 1654 were close neighbours, at distance 3.38 (rank 8 among 1,503 alternatives). Token 699 was farther from both. All three fell into one broad family with lower exposure and higher confidence. Once grouped, that family was not associated with lower engagement. At K=2 its adjusted OR was 0.940 (95\% CI 0.824 to 1.073, p = 0.358, q = 0.358). At K=3 the containing family had OR 0.948 (0.821 to 1.093). At K=4 it had OR 0.904 (0.756 to 1.080). Other families were also close to one. The family at K=2 contained 1,847 frozen sites, 44,026 observed rows and 2,558 engaged rows, so this is not a small-sample null.
+Finally, we checked whether hard quantization boundaries produced the family null. We saved the pre-quantization L0 latent for each site. Soft membership was a radial-basis weight over the 1,504 observed code centres, with bandwidth fixed without labels at the median nearest-code distance. This is a tokenizer-space sensitivity, not a posterior probability or physical energy. It is broad. The median site had about 374 effective contributing codes. At this bandwidth, each 0.10 increase in membership in the broad K=2 family gave OR 0.993 (0.979 to 1.007, p = 0.321), and every family contrast for K=3 and K=4 was between 0.996 and 1.011. Bandwidths of 0.75 and 1.5 times the median gave the same answer. Soft membership is therefore not a sharp replication of individual hard tokens, but it provides no evidence for a graded family effect.
+\label{sec:exploratory}
+\section{Discussion}
+We asked whether the electrophile changes the site-level rule that maps a cysteine to engagement. The answer depended on two analytical choices that are often left implicit, the level at which predictions are scored and the metric used to score them. Once those choices are fixed, the evidence is narrow and cautious. The structural descriptors available here add no detectable AUC increment. The strongest warhead effect is compound-level. The dataset places wide limits on any class-structured interaction at the site level.
+\subsection{Available structural descriptors add no detectable AUC gain beyond measurement covariates}
+Across proteins, structure added 0.05 points. Within a protein it added $-1.47$ points. Within a compound it added 0.18 points, with an interval spanning zero. After strict quality filtering all three estimates became less favourable, and the compound-level estimate turned negative. None of the AUC comparisons shows a detectable gain from these structural descriptors beyond measurement covariates. The point estimates are small and mostly negative except for the global and within-compound values, which sit close to zero.
+This is a narrower statement than “structure is irrelevant”. It says that a panel of exposure, confidence, depth and one ionisation estimate, applied to static AlphaFold models, adds nothing measurable to what the mass spectrometer already reports in these data. A richer panel or different features could behave differently \citep{Liu_2024,Bonus_2025}. The claim is about the increment from the present descriptors on top of measurement covariates, not about all possible structural information.
+\subsection{A structural gain appears under top-1 but not AUC and reverses after strict filtering}
+The same predictions gave a structural increment of 2.11 points under top-1 accuracy and 0.18 points under AUC. Only the top-1 interval excluded zero. Top-1 rewards choosing one site correctly and does not measure how well the rest are ordered. It can therefore register a gain that AUC does not see. On the strict subset the top-1 increment also turned negative. A claim that structure helps site selection should say which metric produced the gain and should survive a second metric plus a quality filter.
+This may help explain why conclusions in the literature look contradictory. A predictor evaluated by global discrimination tends to report near-zero increments \citep{Boatner_2025,Dayhoff_2025,Riziotis_2026}. One evaluated by within-protein top-1 accuracy can report a small positive one. Both can be correct about different targets. Neither should be read as a general claim that structure does or does not matter.
+\subsection{The predictive warhead signal is mostly compound-level reactivity}
+Splitting the warhead block shows that compound-level reactivity accounts for most of its predictive gain within a protein. The estimate was 6.57 of 6.73 points. Putting class dummies into the model moved the estimate only from 6.57 to 6.73. The useful part of the warhead axis in these data is therefore a continuous compound-level score, not a discrete mechanism label. This is consistent with normalising potency by intrinsic reactivity \citep{Horning_2026} and with warheads changing covalent reactivity but not noncovalent binding \citep{Peczka_2024}.
+The interaction tests point the same way at the site level. The class-specific accessibility slopes were compatible with a shared slope. The hard–soft term was near zero but imprecise. The continuous electrophilicity index added no detectable interaction over its narrow range. Compounds of the same class also showed no extra concordance in site preferences. The hard–soft coefficient has an odds ratio of 0.996 before correction, with interval 0.615–1.611. After attenuation correction the interval is 0.248–3.94.
+That is a bounded negative result, not proof of absence. The uncorrected interval rules out a class-structured site preference stronger than about 1.6-fold on that scale. After correction for reliability it remains compatible with a preference up to about 4-fold. The correction is a simple attenuation model and may be too conservative or too optimistic. A compound-specific preference that does not cluster by mechanism class would also escape all three tests. The data cannot exclude that.
+\subsection{Why designed ligands and untargeted maps can differ}
+The two chemistry pictures can coexist because they describe different regimes. In designed ligands, electrophiles can be activated differentially by binding proximity \citep{Frankovich_2025}, and warhead and scaffold contribute at different steps of covalent inhibition \citep{Peczka_2024}. Our data come from untargeted lysate competition without designed binding. Compounds compete at a fixed concentration, so the regime in which proximity activation matters should be reduced rather than absent. We did not measure binding affinities and cannot demonstrate that reduction here. It remains an assumption of the interpretation. It is also the main reason the additive picture should not be extended to optimised covalent inhibitors.
+\subsection{What this study adds, and what it does not}
+We do not claim to discover that structure contributes little to cysteine detectability. That was already shown for a single probe by explainable machine learning \citep{Riziotis_2026} and echoed by independent predictor studies \citep{Boatner_2025,Dayhoff_2025}. Our result extends that observation to a multi-compound dataset and asks how much of it is structural, how much is measurement and how much depends on the scoring choice.
+The contribution has three parts. First, we scored the same predictions at three levels with one metric. This measures how much the conclusion depends on the level of analysis instead of asserting it. Second, we show that the apparent structural gain depends on the metric. A gain of about two points appears under top-1 accuracy and is much smaller under AUC on identical predictions. It also turns negative on stricter quality filtering. Third, we separate the warhead block into class and reactivity. Most of its predictive gain is a compound-level reactivity score, and the site-level interaction is bounded with a positive control that shows what the test can detect.
+The study is therefore a calibration of what this untargeted dataset can support. It is not a new predictor, and it does not establish a general rule about covalent ligand design.
+\subsection{What the exploratory extensions add, and what they do not}
+The primary answer did not change when we tried two richer views of local environment. A simple chemical composition block and a learned geometry codebook both failed to improve prediction. The token analysis did leave a narrow observation. A few very buried, high-confidence codes had lower engagement odds before correction. That pattern is plausible because burial limits access to a cysteine nucleophile. It is also exactly where a coarse measurement model should be weakest. The fact that it survives linear adjustment for G is interesting but not decisive. It disappeared as a class effect after false-discovery correction and it did not aggregate across nearby codes. We therefore report it as a hypothesis, not as a discovered protective microenvironment.
+The codebook grouping also answers a methodological question. Token IDs are not ranks or effect sizes. Nearby centroids can share structural character, but the similarity is in a tokenizer learned for reconstruction, not in engagement. Grouping must be fixed without labels and judged against other groupings. Here the broad K=2 family differed strongly in mean exposure and confidence. Yet its engagement OR stayed near one. That result is more consistent with the original conclusion than with a hidden family of protective cysteines. The soft analysis has a clear limitation. Its kernel was broad and individual self-weights were tiny. It rules out only a steep family-level gradient, not every possible nonlinear microenvironment representation.
+Most importantly, none of these analyses used a conformational ensemble. One AlphaFold model per protein gives ENSEMBITS one frame. The tokenizer was trained on structural ensembles, but a P=1 application cannot measure conformational diversity, entropy or state-specific accessibility. Our result is therefore not evidence against ENSEMBITS as an ensemble method. It says that its primary token applied to single static AlphaFold structures does not rescue engagement prediction in this dataset. Testing the ensemble claim would require genuine multi-conformation inputs for the same proteins and sites.
+\subsection{Limitations}
+Our conclusions rest on one dataset. It is the largest of its kind, but independent replication with other compound libraries, concentrations and cell systems is needed. Structural descriptors cover only 37.6\% of observations, and that subset is not random with respect to abundance. The descriptor panel is thin. A null increment therefore measures this panel as much as it measures structural biology. PROPKA3 pKa predictions carry absolute errors of roughly 2 to 3 units for cysteine, which makes the hard–soft test weak rather than decisive. The reliability estimate comes from compounds profiled in cells and is transferred to the lysate experiment as an approximation. It also enters the attenuation correction as a single scalar, which is not the only defensible model. Site-level ratios are censored at 20-fold and come from one competition concentration. Reversible binding can contribute to engagement and dilute any class-specific signal. We have no wet-lab validation. The protein-level test is also underpowered for proteins with few quantified cysteines.
+\section{Conclusion}
+In this untargeted cysteine chemoproteomic dataset, the structural descriptors we tested added no detectable AUC discrimination beyond measurement covariates at any level. The apparent structural gain under top-1 accuracy did not survive a second metric or stricter quality filtering. Most of the warhead signal we could detect was a compound-level reactivity score. We found no evidence that mechanism class modifies the structural rule at individual sites, at the protein level or between compounds of the same class. The limits are wide. The uncorrected hard–soft interval is compatible with an odds ratio from 0.615 to 1.611. After a simple attenuation correction it is compatible with 0.248 to 3.94. A class-structured site effect larger than roughly fourfold would be needed to fall outside that corrected range. Under the stated scaling model, narrowing the corrected interval to 0.8–1.25 would require about 4.9 million observations and roughly four times as many compounds. Claims of electrophile-conditioned site selectivity should therefore report the interaction with its uncertainty, state the scoring metric and include sensitivity controls. These data do not support such a claim at useful precision. Two post hoc extensions are consistent with this bounded conclusion. A coarse local composition block and static ENSEMBITS tokens did not improve AUC, no token-defined class survived false-discovery correction, and nominal buried-code associations did not persist as a family effect or show a soft-membership gradient. These extensions are exploratory and cannot test conformational ensembles because each protein contributed only one static frame.
+\section{Data and code availability}
+All source data are public: Tian et al. supplementary tables (Europe PMC, PMCID 12106687), CovPDB 2.0, AlphaFold DB and PubChem. The original derived artefacts and analysis scripts are deposited at Figshare under a single fixed random seed (DOI: 10.6084/m9.figshare.35082664). They comprise the structural descriptors for 20,176 cysteine sites, the warhead classification of 70 compounds against 120 reaction patterns, DFT descriptors for 34 electrophilic fragments, all out-of-fold predictions, and a mapping from script to table and figure. The revised manuscript source and the post hoc microenvironment and ENSEMBITS code and derived outputs are provided with this preprint in the accompanying reproducibility archive. The frozen AlphaFold models and primary Tian et al. tables are public inputs and are not duplicated in that archive.
+\section{Author contributions}
+Z.Q. conceived the study, performed all analyses, and wrote the manuscript.
+\section{Declaration of generative AI use}
+During the preparation of this work the author used DeepSeek for code generation, language curation, and generation of data visualization figures from real, original data. The author reviewed and verified all generated code, all figures, all numerical outputs and all edited text, and takes full responsibility for the content of the publication.
+\section{Competing interests}
+The author declares no competing interests.
+\section{Funding}
+This work received no external funding.
+\section{Acknowledgements}
+The author thanks the developers of AlphaFold, CovPDB, RDKit, pyscf, PROPKA and freesasa for open software, and the authors of the source dataset for making their measurements openly available.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Model & Features added & AUC & AUPRC & Increment (pp) \\
+\midrule
+C & measurement covariates only & 0.6372 & 0.1103 & — \\
+C+G & + all structural descriptors & 0.6377 & 0.1101 & +0.05 ($-$0.38 to +0.51) \\
+C+G+R & + warhead class and compound reactivity & 0.6600 & 0.1313 & +2.23 (+1.82 to +2.63) \\
+C+G+R+I & + geometry $\times$ warhead interactions & 0.6591 & 0.1308 & $-$0.09 ($-$0.17 to $-$0.01) \\
+\bottomrule
+\end{tabular}
+\caption{Four-level decomposition at the global level (127,241 observations; 1,076 proteins; 8,165 engaged sites). AUC is out-of-fold under protein-grouped cross-validation; the increment column reports paired differences computed on unrounded values, so it does not equal the difference of the rounded AUCs shown.}
+\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Model & Global AUC & Within-protein AUC & Within-compound AUC & Within-compound top-1 \\
+\midrule
+C & 0.6372 & 0.5545 & 0.5389 & 0.2964 \\
+C+G & 0.6377 & 0.5398 & 0.5407 & 0.3175 \\
+C+G+R & 0.6600 & 0.6071 & 0.5411 & 0.3173 \\
+C+G+R+I & 0.6591 & 0.6069 & 0.5389 & 0.3179 \\
+\bottomrule
+\end{tabular}
+\caption{Discrimination at three analysis levels, and the same predictions scored with a second metric.}
+\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lcc}
+\toprule
+Increment from C+G to C+G+I & Point (pp) & 95\% CI \\
+\midrule
+Global AUC & +0.05 & $-$0.38 to +0.51 \\
+Within-protein AUC & $-$1.47 & $-$3.02 to +0.04 \\
+Within-compound AUC & +0.18 & $-$1.58 to +3.38 \\
+Within-compound top-1 & +2.11 & +1.18 to +2.96 \\
+\bottomrule
+\end{tabular}
+\caption{Increments from the measurement-plus-structure model to the interaction model, by metric. The point estimates are paired differences on the same out-of-fold predictions.}
+\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lc}
+\toprule
+Added to C+G & Within-protein AUC increment \\
+\midrule
+class dummies only & +2.95 (+2.16 to +3.64) \\
+compound-level reactivity only & +6.57 (+5.34 to +7.82) \\
+both & +6.73 (+5.46 to +7.94) \\
+\bottomrule
+\end{tabular}
+\caption{The warhead block separated into class and compound-level reactivity, scored as within-protein AUC increments (pp, 95\% CI).}
+\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lccc}
+\toprule
+Exploratory model & Global AUC & AUPRC & Within-protein AUC \\
+\midrule
+C, measurement covariates & 0.63724 & 0.11032 & 0.55448 \\
+C+G, original structural block & 0.63770 & 0.11014 & not computed \\
+C+M, add 8~\AA{} composition block & 0.63541 & 0.10918 & 0.52972 \\
+C+G+M & 0.63614 & 0.10939 & not computed \\
+C+T, add 32 L0 token indicators & 0.62634 & 0.10192 & 0.54105 \\
+C+G+T & 0.62592 & 0.10220 & not computed \\
+\bottomrule
+\end{tabular}
+\caption{Post hoc exploratory prediction checks. M is the seven-descriptor residue-composition block around each cysteine. T is a one-hot block for the 32 most frequent ENSEMBITS L0 tokens, with rarer tokens pooled. All values use the frozen observations and the original protein-grouped out-of-fold scheme. These analyses were not part of the primary decision and their intervals are reported in the text.}\label{tab:exploratory_models}
+\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+L0 token & Sites / proteins & Observed rows / engaged & Adjusted OR (95\% CI) & q \\
+\midrule
+1119 & 87 / 73 & 700 / 11 & 0.342 (0.155--0.753) & 0.188 \\
+699 & 58 / 53 & 309 / 6 & 0.420 (0.231--0.765) & 0.188 \\
+1654 & 106 / 89 & 680 / 15 & 0.373 (0.170--0.818) & 0.227 \\
+\bottomrule
+\end{tabular}
+\caption{The three ENSEMBITS L0 classes with nominal negative associations under measurement adjustment. OR is from an unweighted binomial model with the four measurement covariates C and protein-cluster robust intervals. q is Benjamini--Hochberg across 49 estimable eligible classes. None is significant. These classes were not selected in advance. They are descriptive, extremely buried, high-pLDDT environments, and the association does not persist after grouping similar codebook vectors.}\label{tab:ensembits_classes}
+\end{table}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\raggedright
+
+\clearpage
+\section*{Figures}
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig1.pdf}
+\par\medskip\noindent\textbf{Fig. 1.} Data overview. (a) Distribution of log competition ratio with the engagement threshold marked. (b) Warhead mechanism classes assigned to the 70 profiled compounds, including the residual groups. (c) Counts at each stage of assembly; the four bars are on different denominators and are not a nested subset, as detailed in the caption text.
+\clearpage
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig2.pdf}
+\par\medskip\noindent\textbf{Fig. 2.} Decomposition of site-level learnability at the global level. Bars are out-of-fold AUC under protein-grouped cross-validation; error bars are 95\% cluster-bootstrap intervals over proteins; annotations give the paired increment between successive models, computed on the same out-of-fold predictions.
+\clearpage
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig3.pdf}
+\par\medskip\noindent\textbf{Fig. 3.} Two-level null result for the interaction. (a) SASA slope by warhead class relative to Michael acceptors; the unresolved group is omitted from the panel and retained in the joint test. (b) Protein-level between-class variance against a within-protein label-permutation null.
+\clearpage
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig4.pdf}
+\par\medskip\noindent\textbf{Fig. 4.} Mechanism-class concordance. Distributions of Spearman correlation between site-level engagement profiles for compound pairs of the same and of different warhead classes, with the permutation test of the difference.
+\clearpage
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig5.pdf}
+\par\medskip\noindent\textbf{Fig. 5.} Calibration of the global AUC-difference metric. $\Delta$AUC as a function of injected interaction strength; the curve saturates below the pre-specified 1.0 pp threshold.
+\clearpage
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/fig6.pdf}
+\par\medskip\noindent\textbf{Fig. 6.} Precision constraint. (a) Confidence-interval half-width of the interaction as a function of measurement reliability, with this dataset marked. (b) The same width as a function of sample size, with both targets indicated.
+\clearpage
+\end{document}

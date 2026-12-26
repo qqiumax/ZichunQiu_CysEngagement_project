@@ -1,0 +1,72 @@
+{
+  "status": "exploratory tokenizer-space kernel sensitivity; not posterior probability or physical quantity",
+  "sigma_rule": "median nearest observed code distance from label-free latent distribution",
+  "sigma": 3.588523745536804,
+  "n_sites": 20176,
+  "n_observed_codebook_centers": 1504,
+  "soft_effective_codes_quantiles": [
+    168.99067306518555,
+    288.2149887084961,
+    374.4504852294922,
+    455.5887908935547,
+    524.2880554199219
+  ],
+  "primary_bandwidth_multiplier": 1.0,
+  "sensitivity_multipliers": [
+    0.75,
+    1.0,
+    1.5
+  ],
+  "notable_token_descriptives": [
+    {
+      "token_L0": 1119,
+      "n_sites": 87,
+      "mean_weight_on_hard_code": 0.004558999557048082,
+      "median_weight_on_hard_code": 0.004556423984467983,
+      "fraction_self_weight_below_0.5": 1.0,
+      "mean_effective_codes": 353.23297119140625,
+      "median_effective_codes": 354.4344787597656,
+      "mean_K2_family0_mass": 0.9957800507545471
+    },
+    {
+      "token_L0": 699,
+      "n_sites": 58,
+      "mean_weight_on_hard_code": 0.005232518073171377,
+      "median_weight_on_hard_code": 0.005225322209298611,
+      "fraction_self_weight_below_0.5": 1.0,
+      "mean_effective_codes": 262.9210205078125,
+      "median_effective_codes": 261.6141662597656,
+      "mean_K2_family0_mass": 0.9998437762260437
+    },
+    {
+      "token_L0": 1654,
+      "n_sites": 106,
+      "mean_weight_on_hard_code": 0.004660589620471001,
+      "median_weight_on_hard_code": 0.004670911468565464,
+      "fraction_self_weight_below_0.5": 1.0,
+      "mean_effective_codes": 333.2413635253906,
+      "median_effective_codes": 331.92327880859375,
+      "mean_K2_family0_mass": 0.9990586042404175
+    },
+    {
+      "token_L0": 2035,
+      "n_sites": 170,
+      "mean_weight_on_hard_code": 0.0036454712972044945,
+      "median_weight_on_hard_code": 0.0034059835597872734,
+      "fraction_self_weight_below_0.5": 1.0,
+      "mean_effective_codes": 433.08648681640625,
+      "median_effective_codes": 445.7937316894531,
+      "mean_K2_family0_mass": 0.01349523663520813
+    },
+    {
+      "token_L0": 74,
+      "n_sites": 749,
+      "mean_weight_on_hard_code": 0.003512005554512143,
+      "median_weight_on_hard_code": 0.003487121546640992,
+      "fraction_self_weight_below_0.5": 1.0,
+      "mean_effective_codes": 455.31329345703125,
+      "median_effective_codes": 456.1652526855469,
+      "mean_K2_family0_mass": 0.012870730832219124
+    }
+  ]
+}

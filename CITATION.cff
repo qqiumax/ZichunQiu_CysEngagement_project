@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the archived reproducibility materials."
+title: "What is learnable from proteome-wide cysteine–electrophile engagement? A decomposition and detection-limit analysis"
+authors:
+  - family-names: Qiu
+    given-names: Zichun
+    orcid: "https://orcid.org/0009-0006-9571-9641"
+version: "2026-12-26"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/qqiumax/ZichunQiu_CysEngagement_project"
+keywords:
+  - cysteine chemoproteomics
+  - covalent ligandability
+  - electrophile selectivity
+  - detection limit
+  - model calibration
+  - reproducibility

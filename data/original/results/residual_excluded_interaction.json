@@ -1,0 +1,58 @@
+{
+ "n_rows": 127241,
+ "n_compounds": 54,
+ "df_resid": 53,
+ "tests": {
+  "all_groups": {
+   "dropped": [],
+   "compound_clustered": {
+    "n_terms": 7,
+    "wald": 327.92,
+    "F_7_53": 46.85,
+    "p": 0.0
+   },
+   "protein_clustered": {
+    "n_terms": 7,
+    "wald": 5.27,
+    "F_7_53": 0.75,
+    "p": 0.629
+   }
+  },
+  "drop_unresolved": {
+   "dropped": [
+    "unresolved"
+   ],
+   "compound_clustered": {
+    "n_terms": 6,
+    "wald": 4.03,
+    "F_6_53": 0.67,
+    "p": 0.673
+   },
+   "protein_clustered": {
+    "n_terms": 6,
+    "wald": 2.29,
+    "F_6_53": 0.38,
+    "p": 0.887
+   }
+  },
+  "drop_residuals": {
+   "dropped": [
+    "none",
+    "unresolved"
+   ],
+   "compound_clustered": {
+    "n_terms": 5,
+    "wald": 1.96,
+    "F_5_53": 0.39,
+    "p": 0.852
+   },
+   "protein_clustered": {
+    "n_terms": 5,
+    "wald": 1.45,
+    "F_5_53": 0.29,
+    "p": 0.916
+   }
+  }
+ },
+ "note": "unresolved 仅 2 个化合物且源表条码损坏，none 无亲电基团；两者不是弹头机制类，纳入联合检验会单独主导统计量"
+}

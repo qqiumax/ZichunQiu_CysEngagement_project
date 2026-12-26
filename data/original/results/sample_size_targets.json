@@ -1,0 +1,38 @@
+{
+ "observations_now": 127241,
+ "observed_OR_CI": [
+  0.6153,
+  1.611
+ ],
+ "observed_half_width_logOR": 0.4813,
+ "reliability_rho": 0.3482,
+ "target_halve_raw": {
+  "target_half_width_logOR": 0.2406,
+  "target_OR_range": [
+   0.786,
+   1.272
+  ],
+  "n_required": 509000,
+  "fold_over_current": 4.0
+ },
+ "target_corrected_OR_080_125": {
+  "target_OR_range": [
+   0.8,
+   1.25
+  ],
+  "required_uncorrected_half_width": 0.0777,
+  "n_required": 4900000,
+  "fold_over_current": 38.36
+ },
+ "structure_delta_magnitude_pp": 2.79,
+ "structure_delta_within_protein_ci_pp": [
+  -2.79,
+  -0.1
+ ],
+ "display": {
+  "n_halve": "509,000",
+  "n_corrected": "4.9 million",
+  "fold_corrected": "38.4"
+ },
+ "note": "\u4e24\u79cd\u76ee\u6807\u5747\u7531 n^{-1/2} \u7f29\u653e\u63a8\u51fa\uff1bdisplay \u4e3a\u6b63\u6587\u76f4\u63a5\u5f15\u7528\u7684\u6e32\u67d3\u5f62\u5f0f"
+}

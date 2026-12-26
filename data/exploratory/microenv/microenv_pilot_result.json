@@ -1,0 +1,67 @@
+{
+  "status": "post hoc exploratory pilot only",
+  "n_rows": 127241,
+  "n_engaged": 8165,
+  "n_proteins": 1076,
+  "microenv_features": [
+    "me_frac_positive",
+    "me_frac_negative",
+    "me_net_charge_per_res",
+    "me_frac_aromatic",
+    "me_frac_polar",
+    "me_mean_hydropathy",
+    "me_frac_gly_pro"
+  ],
+  "models": {
+    "C": {
+      "auc": 0.6372404450377316,
+      "auprc": 0.11032224515899988,
+      "within_protein_auc": 0.5544798980266176
+    },
+    "C+G": {
+      "auc": 0.6376961739914591,
+      "auprc": 0.1101143219544204
+    },
+    "C+M": {
+      "auc": 0.635409840914869,
+      "auprc": 0.10917919963710272,
+      "within_protein_auc": 0.5297236403640111
+    },
+    "C+G+M": {
+      "auc": 0.6361448380124426,
+      "auprc": 0.10939453386935831
+    }
+  },
+  "delta_auc": {
+    "M_minus_C": {
+      "point_pp": -0.183,
+      "ci95_pp": [
+        -0.431,
+        0.083
+      ]
+    },
+    "G_minus_C": {
+      "point_pp": 0.046,
+      "ci95_pp": [
+        -0.44,
+        0.516
+      ]
+    },
+    "GM_minus_G": {
+      "point_pp": -0.155,
+      "ci95_pp": [
+        -0.424,
+        0.116
+      ]
+    }
+  },
+  "within_protein_M_minus_C": {
+    "point_pp": -2.476,
+    "ci95_pp": [
+      -3.576,
+      -1.497
+    ]
+  },
+  "bootstrap_replicates": 1000,
+  "seed": 20261121
+}

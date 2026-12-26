@@ -1,0 +1,15 @@
+{
+ "n_sites": 18111,
+ "n_drugs": 54,
+ "n_pairs": 1431,
+ "n_same_class": 389,
+ "n_diff_class": 1042,
+ "mean_rho_same": 0.2281,
+ "mean_rho_diff": 0.2206,
+ "delta": 0.0075,
+ "perm_p": 0.209,
+ "null_mean": -0.0003,
+ "null_p95": 0.0175,
+ "min_shared_sites": 20,
+ "seed": 20261121
+}

@@ -1,0 +1,36 @@
+{
+ "method": "Riziotis et al. 2026 distance-to-ideal-peptide filter, 2-component GMM cut",
+ "cutoff": 1.1554,
+ "gmm_component_means": [
+  0.7493,
+  1.3582
+ ],
+ "n_total": 127241,
+ "n_kept": 48544,
+ "kept_fraction": 0.3815,
+ "engaged_rate_full": 0.0642,
+ "engaged_rate_kept": 0.0308,
+ "models": {
+  "C": {
+   "auc": 0.69536,
+   "auprc": 0.07777
+  },
+  "C+G": {
+   "auc": 0.68976,
+   "auprc": 0.07452
+  },
+  "C+G+R": {
+   "auc": 0.71275,
+   "auprc": 0.09352
+  },
+  "C+G+R+I": {
+   "auc": 0.71113,
+   "auprc": 0.0894
+  }
+ },
+ "delta_pp": {
+  "C_to_CG": -0.56,
+  "CG_to_CGR": 2.3,
+  "CGR_to_CGRI": -0.16
+ }
+}

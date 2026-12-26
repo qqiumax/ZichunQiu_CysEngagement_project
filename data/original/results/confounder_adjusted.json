@@ -1,0 +1,223 @@
+{
+ "rho_reliability": 0.348,
+ "confounders": [
+  "log_spec",
+  "log_prot_spec",
+  "log_n_cys",
+  "pka_missing"
+ ],
+ "full_n": 127241,
+ "reliable_n": 49404,
+ "full": {
+  "class_sasa": {
+   "sasa_rel": {
+    "OR": 1.136,
+    "OR_lo": 0.9175,
+    "OR_hi": 1.4064,
+    "p": 0.2421
+   },
+   "per_class_sasa_slopes": {
+    "cls_aldehyde_x_sasa": {
+     "OR": 1.0048,
+     "OR_lo": 0.7256,
+     "OR_hi": 1.3914,
+     "p": 0.977
+    },
+    "cls_disulfide_x_sasa": {
+     "OR": 0.9529,
+     "OR_lo": 0.7773,
+     "OR_hi": 1.1681,
+     "p": 0.6421
+    },
+    "cls_epoxide_like_x_sasa": {
+     "OR": 1.0367,
+     "OR_lo": 0.85,
+     "OR_hi": 1.2645,
+     "p": 0.7218
+    },
+    "cls_nitroaromatic_x_sasa": {
+     "OR": 0.9528,
+     "OR_lo": 0.7008,
+     "OR_hi": 1.2954,
+     "p": 0.7578
+    },
+    "cls_nitrosourea_x_sasa": {
+     "OR": 0.923,
+     "OR_lo": 0.6954,
+     "OR_hi": 1.2252,
+     "p": 0.5794
+    },
+    "cls_none_x_sasa": {
+     "OR": 1.1326,
+     "OR_lo": 0.8699,
+     "OR_hi": 1.4748,
+     "p": 0.355
+    },
+    "cls_unresolved_x_sasa": {
+     "OR": 0.6863,
+     "OR_lo": 0.3753,
+     "OR_hi": 1.2549,
+     "p": 0.2215
+    }
+   },
+   "joint_chi2": 3.708,
+   "joint_p": 0.8127,
+   "n_interaction_terms": 7
+  },
+  "hsab": {
+   "sasa_rel": {
+    "OR": 1.1395,
+    "OR_lo": 0.9353,
+    "OR_hi": 1.3884,
+    "p": 0.195
+   },
+   "thiolate_f": {
+    "OR": 1.1496,
+    "OR_lo": 0.5936,
+    "OR_hi": 2.2265,
+    "p": 0.6792
+   },
+   "soft_warhead": {
+    "OR": 0.9129,
+    "OR_lo": 0.8744,
+    "OR_hi": 0.9532,
+    "p": 0.0
+   },
+   "f_x_soft": {
+    "OR": 0.9956,
+    "OR_lo": 0.6153,
+    "OR_hi": 1.611,
+    "p": 0.9858
+   }
+  },
+  "nested_auc": {
+   "M1": {
+    "auc": 0.6377,
+    "auprc": 0.11011
+   },
+   "M2": {
+    "auc": 0.66,
+    "auprc": 0.13126
+   },
+   "M3": {
+    "auc": 0.65912,
+    "auprc": 0.13082
+   },
+   "delta_M2_M1_pp": 2.23,
+   "delta_M3_M2_pp": -0.09
+  }
+ },
+ "reliable": {
+  "class_sasa": {
+   "sasa_rel": {
+    "OR": 1.3925,
+    "OR_lo": 0.8057,
+    "OR_hi": 2.4068,
+    "p": 0.2356
+   },
+   "per_class_sasa_slopes": {
+    "cls_aldehyde_x_sasa": {
+     "OR": 0.9674,
+     "OR_lo": 0.5147,
+     "OR_hi": 1.8184,
+     "p": 0.9181
+    },
+    "cls_disulfide_x_sasa": {
+     "OR": 1.0895,
+     "OR_lo": 0.6259,
+     "OR_hi": 1.8963,
+     "p": 0.7619
+    },
+    "cls_epoxide_like_x_sasa": {
+     "OR": 0.9373,
+     "OR_lo": 0.576,
+     "OR_hi": 1.525,
+     "p": 0.7941
+    },
+    "cls_nitroaromatic_x_sasa": {
+     "OR": 1.0107,
+     "OR_lo": 0.5284,
+     "OR_hi": 1.9333,
+     "p": 0.9743
+    },
+    "cls_nitrosourea_x_sasa": {
+     "OR": 1.0594,
+     "OR_lo": 0.5577,
+     "OR_hi": 2.0124,
+     "p": 0.8602
+    },
+    "cls_none_x_sasa": {
+     "OR": 0.9377,
+     "OR_lo": 0.533,
+     "OR_hi": 1.6495,
+     "p": 0.8233
+    },
+    "cls_unresolved_x_sasa": {
+     "OR": 0.4733,
+     "OR_lo": 0.0928,
+     "OR_hi": 2.4151,
+     "p": 0.3684
+    }
+   },
+   "joint_chi2": 1.072,
+   "joint_p": 0.9936,
+   "n_interaction_terms": 7
+  },
+  "hsab": {
+   "sasa_rel": {
+    "OR": 1.4007,
+    "OR_lo": 0.8464,
+    "OR_hi": 2.3179,
+    "p": 0.1898
+   },
+   "thiolate_f": {
+    "OR": 2.3438,
+    "OR_lo": 0.6963,
+    "OR_hi": 7.8896,
+    "p": 0.169
+   },
+   "soft_warhead": {
+    "OR": 0.9157,
+    "OR_lo": 0.8259,
+    "OR_hi": 1.0154,
+    "p": 0.0948
+   },
+   "f_x_soft": {
+    "OR": 0.5268,
+    "OR_lo": 0.2677,
+    "OR_hi": 1.0365,
+    "p": 0.0634
+   }
+  },
+  "nested_auc": {
+   "M1": {
+    "auc": 0.69508,
+    "auprc": 0.08585
+   },
+   "M2": {
+    "auc": 0.7188,
+    "auprc": 0.10318
+   },
+   "M3": {
+    "auc": 0.71514,
+    "auprc": 0.09781
+   },
+   "delta_M2_M1_pp": 2.37,
+   "delta_M3_M2_pp": -0.37
+  }
+ },
+ "attenuation_corrected_HSAB": {
+  "note": "\u8fd1\u4f3c\uff1a\u7ecf\u5178\u8870\u51cf\u6821\u6b63\uff0ccoef\u4e0eCI\u540c\u6bd4\u4f8b\u4e58\u4ee5 1/rho\uff1brho \u53d6\u540c\u836f\u8de8\u91cd\u590d\u6392\u5e8f\u4e00\u81f4\u6027\uff08tau=0.348\uff09",
+  "observed_OR": 0.9956,
+  "observed_CI": [
+   0.6153,
+   1.611
+  ],
+  "rho": 0.348,
+  "corrected_OR": 0.9874,
+  "corrected_CI": [
+   0.2477,
+   3.9364
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "n_rows": 127241,
+ "n_proteins": 1076,
+ "engaged_rate": 0.0642,
+ "models": {
+  "M1": {
+   "auc": 0.5373,
+   "auprc": 0.07208
+  },
+  "M2": {
+   "auc": 0.57616,
+   "auprc": 0.09846
+  },
+  "M3": {
+   "auc": 0.57541,
+   "auprc": 0.09817
+  }
+ },
+ "delta_auc_M3_minus_M2": -0.00075,
+ "delta_auc_M3_minus_M2_ci95": [
+  -0.00214,
+  0.00074
+ ],
+ "delta_auc_M2_minus_M1": 0.03886,
+ "delta_auc_M2_minus_M1_ci95": [
+  0.03076,
+  0.04863
+ ],
+ "primary_threshold": 0.01,
+ "primary_pass": false,
+ "seed": 20261121
+}

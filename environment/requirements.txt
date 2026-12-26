@@ -1,0 +1,15 @@
+# Core original analyses (tested on Windows, Python 3.12)
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn
+scipy
+statsmodels==0.15.0
+openpyxl>=3.1
+rdkit==2026.09.1
+pyscf==2.15.1
+biopython
+freesasa
+matplotlib
+# Exploratory ENSEMBITS inference additionally used PyTorch with CUDA and the official external repository:
+# https://github.com/OliverLaboratory/Ensembits_release tag v1.0-camera-ready commit 138702d66f3791a62c848a0955d82704459e639b
+# checkpoint bioemu_cath_misato_lam10 (best.pt SHA-256 in data/exploratory/ensembits/tokenization_provenance.json)
